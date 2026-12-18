@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🎵 흥부쌤의 리듬 규칙 찾기 퀴즈 | 막대 바 리듬 대결</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Jua & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* 제목·배지·버튼·판정 폰트: 학교안심 둥근미소 (눈누 CDN) */
+    @font-face {
+      font-family: 'HakgyoansimDunggeunmiso';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-R.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'HakgyoansimDunggeunmiso';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/HakgyoansimDunggeunmisoTTF-B.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --font-display: 'HakgyoansimDunggeunmiso', 'Jua', sans-serif;
+      --font-body: 'Noto Sans KR', sans-serif;
+      /* 1:1 동높이 판정 슬롯 & 낙하 막대 바 공통 규격 */
+      --bar-h: 64px;
+      --bar-radius: 18px;
+      --slot-bottom: 18px;
+      /* 4레인 파스텔 네온 컬러 */
+      --lane-0: #FF6B8B;
+      --lane-1: #FFC93C;
+      --lane-2: #2DD4BF;
+      --lane-3: #38BDF8;
+    }
+
+    @media (max-width: 640px), (max-height: 700px) {
+      :root {
+        --bar-h: 54px;
+        --slot-bottom: 14px;
+      }
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: #FFFDF9;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(255, 242, 236, 0.92) 0%, transparent 42%),
+        radial-gradient(circle at 88% 16%, rgba(238, 246, 255, 0.95) 0%, transparent 44%),
+        radial-gradient(circle at 82% 84%, rgba(236, 253, 245, 0.92) 0%, transparent 45%),
+        radial-gradient(circle at 16% 86%, rgba(245, 243, 255, 0.90) 0%, transparent 42%);
+      background-attachment: fixed;
+      color: #334155;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.01em;
+    }
+
+    .title-gradient {
+      background: linear-gradient(135deg, #F43F5E 0%, #F59E0B 48%, #0EA5E9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.95));
+    }
+
+    /* 입체 클레이/토이 버튼 */
+    .btn-clay {
+      transition: transform 0.1s ease, box-shadow 0.12s ease, filter 0.14s ease;
+      user-select: none;
+      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.12), 0 8px 18px rgba(15, 23, 42, 0.08);
+    }
+    .btn-clay:hover:not(:disabled) {
+      filter: brightness(1.03);
+    }
+    .btn-clay:active:not(:disabled) {
+      transform: translateY(4px) scale(0.985);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.12), 0 3px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    /* 트와일라이트 인디고 4레인 리듬 하이웨이 */
+    .highway-panel {
+      background: linear-gradient(180deg, #1E1B4B 0%, #172042 62%, #0F172A 100%);
+      box-shadow:
+        inset 0 0 34px rgba(10, 14, 34, 0.65),
+        0 18px 36px rgba(15, 23, 42, 0.24);
+    }
+
+    /* FEVER 무지개 오로라 글로우 */
+    @keyframes feverAurora {
+      0%   { box-shadow: 0 0 0 5px rgba(255, 107, 139, 0.78), 0 0 34px rgba(255, 107, 139, 0.45), inset 0 0 28px rgba(255, 107, 139, 0.22); }
+      25%  { box-shadow: 0 0 0 5px rgba(255, 201, 60, 0.82), 0 0 34px rgba(255, 201, 60, 0.45), inset 0 0 28px rgba(255, 201, 60, 0.22); }
+      50%  { box-shadow: 0 0 0 5px rgba(45, 212, 191, 0.82), 0 0 34px rgba(45, 212, 191, 0.45), inset 0 0 28px rgba(45, 212, 191, 0.22); }
+      75%  { box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.82), 0 0 34px rgba(56, 189, 248, 0.45), inset 0 0 28px rgba(56, 189, 248, 0.22); }
+      100% { box-shadow: 0 0 0 5px rgba(255, 107, 139, 0.78), 0 0 34px rgba(255, 107, 139, 0.45), inset 0 0 28px rgba(255, 107, 139, 0.22); }
+    }
+    .fever-glow {
+      animation: feverAurora 1.2s linear infinite;
+    }
+
+    /* 레인 수직 레이저 라이트업 */
+    .lane-laser {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.14s ease-out;
+    }
+    .lane-laser.lit {
+      opacity: 1;
+      transition: opacity 0.03s ease-in;
+    }
+
+    /* ==================== 1:1 동높이 투명 판정 슬롯 & 가로 띠 ==================== */
+    .judge-corridor {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: var(--slot-bottom);
+      height: var(--bar-h);
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    /* 통합 반투명 가로 띠 (both & band 모드에서 노출) */
+    .judge-band-strip {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg,
+        rgba(255, 107, 139, 0.10) 0%,
+        rgba(255, 201, 60, 0.10) 33%,
+        rgba(45, 212, 191, 0.10) 66%,
+        rgba(56, 189, 248, 0.10) 100%);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-top: 2px solid rgba(255, 255, 255, 0.36);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.36);
+      transition: background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .judge-band-strip.lock-on {
+      border-top-color: rgba(255, 255, 255, 0.92);
+      border-bottom-color: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 26px rgba(253, 224, 71, 0.45);
+    }
+
+    /* 수직 중앙 미세 점선 가이드라인 (센터-투-센터 정렬용) */
+    .judge-center-hairline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 1.5px dashed rgba(255, 255, 255, 0.28);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    /* 개별 컬러 매칭 반투명 리셉터 슬롯 (막대 바와 100% 동일 height & border-radius) */
+    .receptor-slot {
+      position: absolute;
+      top: 0;
+      height: var(--bar-h);
+      border-radius: var(--bar-radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.06s linear, border-color 0.06s linear;
+    }
+    .receptor-slot.pressed {
+      transform: translateY(3px) scale(0.975);
+    }
+    .receptor-slot .slot-key-badge {
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.56);
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      pointer-events: none;
+      transition: opacity 0.12s ease;
+    }
+    .receptor-slot.has-overlap .slot-key-badge {
+      opacity: 0.22;
+    }
+
+    /* 좌우 레일 마진 "딱! / NOW!" 배지 */
+    .lock-on-badge {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%) scale(0.86);
+      z-index: 26;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FDE047 0%, #FB923C 100%);
+      color: #0F172A;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.9);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.1s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+    .lock-on-badge.show {
+      opacity: 1;
+      transform: translateY(-50%) scale(1.04);
+    }
+
+    /* 전경 낙하 젤리 막대 바 (높이·반경이 리셉터 슬롯과 1:1 완전 일치) */
+    .note-bar {
+      position: absolute;
+      height: var(--bar-h);
+      top: 0;
+      border-radius: var(--bar-radius);
+      border: 2.5px solid rgba(255, 255, 255, 0.96);
+      opacity: 0.98;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      overflow: hidden;
+      will-change: transform;
+      box-sizing: border-box;
+    }
+    .note-bar::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 10px;
+      right: 10px;
+      height: 36%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+    .note-bar.preview-bar {
+      height: calc(var(--bar-h) * 0.72);
+      border-radius: 14px;
+      border-width: 2px;
+      opacity: 0.9;
+    }
+
+    /* 슬롯 테두리에서 정확히 퍼지는 히트 리플 */
+    @keyframes slotRipple {
+      0%   { transform: scale(1); opacity: 0.95; }
+      100% { transform: scale(1.22, 1.48); opacity: 0; }
+    }
+    .slot-ripple {
+      position: absolute;
+      border-radius: var(--bar-radius);
+      border: 4px solid #FDE047;
+      pointer-events: none;
+      animation: slotRipple 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 스파크 파티클 */
+    @keyframes sparkFly {
+      0%   { transform: translate(-50%, -50%) translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.18); opacity: 0; }
+    }
+    .spark-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: sparkFly 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 플로팅 판정 텍스트 */
+    @keyframes floatJudge {
+      0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.65); }
+      18%  { opacity: 1; transform: translate(-50%, -14px) scale(1.16); }
+      72%  { opacity: 1; transform: translate(-50%, -26px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -54px) scale(0.92); }
+    }
+    .judge-float {
+      animation: floatJudge 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 하단 판정 패드 눌림 */
+    .pad-btn {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .pad-btn.pressed, .pad-btn:active {
+      transform: translateY(4px) scale(0.97);
+      filter: brightness(1.12);
+    }
+
+    /* 로비 미니 프리뷰 낙하 바 */
+    .demo-bar {
+      position: absolute;
+      left: 6%;
+      width: 88%;
+      height: 36px;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.28);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    /* 오답 흔들림 */
+    @keyframes laneShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake-now {
+      animation: laneShake 0.34s ease;
+    }
+
+    /* 3D 카드 플립 (콜앤리스폰스용) */
+    .flip-wrap { perspective: 1000px; }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flip-inner.revealed { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back { transform: rotateY(180deg); }
+
+    /* 패턴 카드 박자 하이라이트 */
+    .seq-card {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .seq-card.beat-pop {
+      transform: scale(1.08) translateY(-3px);
+      border-color: #F59E0B !important;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.42), 0 10px 18px rgba(245, 158, 11, 0.22);
+    }
+
+    /* 등장 애니메이션 */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 꽃가루 */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      z-index: 80;
+      pointer-events: none;
+      animation: confettiFall 2.4s linear forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== 메인 루트 ==================== -->
+  <div id="app-root" class="flex-1 flex flex-col min-h-screen"></div>
+
+  <!-- ==================== 토스트 알림 ==================== -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] flex flex-col gap-2 pointer-events-none w-max max-w-[92vw]"></div>
+
+  <!-- ==================== 모달: 선생님 직접 출제 ==================== -->
+  <div id="custom-modal" onclick="if(event.target===this) closeCustomModal()"
+    class="fixed inset-0 z-[70] bg-slate-900/55 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6">
+    <div class="bg-[#FFFDF9] rounded-[2.2rem] shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden border-4 border-amber-200 animate-pop">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#FFF2EC] via-[#FEF3C7] to-[#EEF6FF] border-b border-amber-200 flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-800">✏️ 선생님 직접 출제 문제 관리</h2>
+          <p class="text-xs sm:text-sm text-slate-500">만든 문제는 브라우저에 자동 저장되어 기본 문제와 함께 플레이할 수 있어요!</p>
+        </div>
+        <button type="button" onclick="closeCustomModal()" class="w-10 h-10 rounded-full bg-white hover:bg-rose-50 font-bold text-xl text-slate-600 shadow-sm">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4 flex-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" onclick="fillCustomSample(0)"
+            class="text-left p-3 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 transition">
+            <div class="font-display text-xs text-sky-800">💡 예시 1 (클릭하면 자동 입력)</div>
+            <div class="text-xs font-bold text-slate-700 mt-0.5">시퀀스: 3, 6, 9, ? / 정답: 12</div>
+          </button>
+          <button type="button" onclick="fillCustomSample(1)"
+            class="text-left p-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 transition">
+            <div class="font-display text-xs text-rose-800">💡 예시 2 (클릭하면 자동 입력)</div>
+            <div class="text-xs font-bold text-slate-700 mt-0.5">시퀀스: 🐶, 🐱, 🐶, ? / 정답: 🐱</div>
+          </button>
+        </div>
+
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border-2 border-amber-100 shadow-sm space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2 space-y-1">
+              <label class="text-xs font-bold text-slate-600">📌 시퀀스 3~6칸 (쉼표로 구분, 빈칸은 <code>?</code>)</label>
+              <input id="cq-seq" type="text" placeholder="예: 10, 20, 30, ? 또는 🍎, 🍌, 🍎, ?"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-sky-400 outline-none text-sm font-bold" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-slate-600">🎯 난이도</label>
+              <select id="cq-diff" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border-2 border-slate-200 outline-none text-sm font-bold">
+                <option value="easy">쉬움</option>
+                <option value="medium" selected>보통</option>
+                <option value="hard">도전</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-slate-600">보기 1</label>
+              <input id="cq-opt0" type="text" placeholder="예: 40" class="w-full px-3 py-2 rounded-2xl bg-slate-50 border-2 border-slate-200 outline-none text-sm font-bold" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-slate-600">보기 2</label>
+              <input id="cq-opt1" type="text" placeholder="예: 35" class="w-full px-3 py-2 rounded-2xl bg-slate-50 border-2 border-slate-200 outline-none text-sm font-bold" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-slate-600">보기 3</label>
+              <input id="cq-opt2" type="text" placeholder="예: 45" class="w-full px-3 py-2 rounded-2xl bg-slate-50 border-2 border-slate-200 outline-none text-sm font-bold" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-slate-600">보기 4</label>
+              <input id="cq-opt3" type="text" placeholder="예: 50" class="w-full px-3 py-2 rounded-2xl bg-slate-50 border-2 border-slate-200 outline-none text-sm font-bold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-emerald-700">✅ 정답 보기 번호</label>
+              <select id="cq-ans-idx" class="w-full px-3.5 py-2 rounded-2xl bg-emerald-50 border-2 border-emerald-200 outline-none text-sm font-bold">
+                <option value="0">보기 1번</option>
+                <option value="1">보기 2번</option>
+                <option value="2">보기 3번</option>
+                <option value="3">보기 4번</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2 space-y-1">
+              <label class="text-xs font-bold text-slate-600">💬 한 줄 규칙 설명</label>
+              <input id="cq-explain" type="text" placeholder="예: 앞 숫자에 10씩 더하는 규칙이에요!"
+                class="w-full px-3.5 py-2 rounded-2xl bg-slate-50 border-2 border-slate-200 outline-none text-sm font-bold" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button id="cq-cancel-edit" type="button" onclick="resetCustomForm()" class="hidden px-4 py-2 rounded-2xl bg-slate-100 text-slate-600 font-display text-sm">수정 취소</button>
+            <button type="button" onclick="saveCustomQuestion()"
+              class="btn-clay px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-display text-sm sm:text-base">
+              <span id="cq-submit-label">➕ 문제 저장하기</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="font-display text-lg text-slate-800">📚 저장된 내 문제 (<span id="cq-count">0</span>개)</h3>
+          <div id="cq-list-box" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 모달: 커스텀 확인 다이얼로그 ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-[80] bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-[2rem] shadow-2xl max-w-sm w-full p-6 text-center border-4 border-rose-100 space-y-4">
+      <div class="text-4xl">🎵</div>
+      <h3 id="confirm-title" class="font-display font-bold text-xl text-slate-800">확인해 주세요</h3>
+      <p id="confirm-desc" class="text-sm text-slate-500 leading-relaxed"></p>
+      <div class="flex gap-2.5 pt-1">
+        <button type="button" onclick="resolveConfirm(false)" class="btn-clay flex-1 py-3 rounded-2xl bg-slate-100 font-display text-sm text-slate-700">취소</button>
+        <button type="button" onclick="resolveConfirm(true)" class="btn-clay flex-1 py-3 rounded-2xl bg-rose-500 text-white font-display text-sm">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. 상수 · 레인 테마 · 동높이 판정 슬롯 스타일
+       ========================================================================= */
+    const CUSTOM_STORAGE_KEY = 'heungbu_rhythm_bar_custom_v3';
+
+    const LANES = [
+      {
+        idx: 0, keyLabel: 'D', numLabel: '1', badge: '1·D',
+        color: '#FF6B8B', dark: '#E11D48', rgb: '255, 107, 139',
+        bgGrad: 'linear-gradient(180deg, #FF94AC 0%, #FF6B8B 55%, #E11D48 100%)',
+        glow: 'rgba(255, 107, 139, 0.58)'
+      },
+      {
+        idx: 1, keyLabel: 'F', numLabel: '2', badge: '2·F',
+        color: '#FFC93C', dark: '#D97706', rgb: '255, 201, 60',
+        bgGrad: 'linear-gradient(180deg, #FFE07A 0%, #FFC93C 55%, #F59E0B 100%)',
+        glow: 'rgba(255, 201, 60, 0.58)'
+      },
+      {
+        idx: 2, keyLabel: 'J', numLabel: '3', badge: '3·J',
+        color: '#2DD4BF', dark: '#0D9488', rgb: '45, 212, 191',
+        bgGrad: 'linear-gradient(180deg, #6EE7D8 0%, #2DD4BF 55%, #0D9488 100%)',
+        glow: 'rgba(45, 212, 191, 0.58)'
+      },
+      {
+        idx: 3, keyLabel: 'K', numLabel: '4', badge: '4·K',
+        color: '#38BDF8', dark: '#0284C7', rgb: '56, 189, 248',
+        bgGrad: 'linear-gradient(180deg, #7DD3FC 0%, #38BDF8 55%, #0284C7 100%)',
+        glow: 'rgba(56, 189, 248, 0.58)'
+      }
+    ];
+
+    const JUDGE_STYLES = [
+      { id: 'both',  label: '✨ 컬러 슬롯 + 가로 띠', short: '슬롯+띠' },
+      { id: 'slots', label: '🎨 컬러 투명 슬롯',      short: '투명 슬롯' },
+      { id: 'band',  label: '📏 동높이 가로 띠',      short: '가로 띠' }
+    ];
+
+    const CATEGORIES = [
+      { id: 'emoji',  label: '🎨 모양·이모지', badge: 'bg-rose-100 text-rose-800 border-rose-200' },
+      { id: 'number', label: '🔢 숫자 점프',   badge: 'bg-sky-100 text-sky-800 border-sky-200' },
+      { id: 'body',   label: '👏 몸짓·소리',   badge: 'bg-amber-100 text-amber-800 border-amber-200' },
+      { id: 'dir',    label: '🧭 방향·색깔',   badge: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+      { id: 'korean', label: '🔤 한글·일상',   badge: 'bg-purple-100 text-purple-800 border-purple-200' },
+      { id: 'custom', label: '✏️ 직접 출제',   badge: 'bg-orange-100 text-orange-800 border-orange-200' }
+    ];
+
+    const DIFF_INFO = {
+      easy:   { label: '쉬움', desc: 'AB · ABC · +1/+2' },
+      medium: { label: '보통', desc: 'AAB · ABB · +3/+5 · 역순' },
+      hard:   { label: '도전', desc: 'ABCD · 계차 · 복합 규칙' }
+    };
+
+    const BPM_PRESETS = [
+      { bpm: 80,  label: '80 느긋하게' },
+      { bpm: 96,  label: '96 기본' },
+      { bpm: 112, label: '112 신나게' },
+      { bpm: 128, label: '128 도전!' },
+      { bpm: 138, label: '138 최고속' }
+    ];
+
+    const SPEED_OPTIONS = [
+      { val: 0.75, label: '여유 (0.75x)' },
+      { val: 1.0,  label: '보통 (1.0x)' },
+      { val: 1.35, label: '빠름 (1.35x)' }
+    ];
+
+    const BEAT_THEMES = [
+      { id: 'drum',    label: '🥁 팡팡 드럼' },
+      { id: 'marimba', label: '🎵 통통 마림바' },
+      { id: 'clap',    label: '👏 교실 손뼉' }
+    ];
+
+    const TEAM_STYLES = [
+      { bg: 'bg-rose-100',    border: 'border-rose-300',    text: 'text-rose-900' },
+      { bg: 'bg-amber-100',   border: 'border-amber-300',   text: 'text-amber-950' },
+      { bg: 'bg-teal-100',    border: 'border-teal-300',    text: 'text-teal-900' },
+      { bg: 'bg-sky-100',     border: 'border-sky-300',     text: 'text-sky-900' },
+      { bg: 'bg-purple-100',  border: 'border-purple-300',  text: 'text-purple-900' },
+      { bg: 'bg-emerald-100', border: 'border-emerald-300', text: 'text-emerald-900' }
+    ];
+
+    /* CSS 변수 --bar-h / --slot-bottom 을 JS 물리 계산과 1:1 동기화 */
+    function getBarHeight() {
+      const val = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-h'));
+      if (!isNaN(val) && val > 20) return val;
+      return (window.innerWidth <= 640 || window.innerHeight <= 700) ? 54 : 64;
+    }
+
+    function getSlotBottom() {
+      const val = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--slot-bottom'));
+      if (!isNaN(val) && val >= 0) return val;
+      return (window.innerWidth <= 640 || window.innerHeight <= 700) ? 14 : 18;
+    }
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function catInfo(id) {
+      return CATEGORIES.find(c => c.id === id) || CATEGORIES[0];
+    }
+
+    /* =========================================================================
+       2. 규칙 찾기 문제 은행 (62개 큐레이션 + 중복 없는 셔플 + 자동 생성기)
+       ========================================================================= */
+    function qItem(id, category, difficulty, seq, options, answerIdx, ruleExplain, isCustom = false) {
+      return { id, category, difficulty, seq, options, answerIdx, ruleExplain, isCustom };
+    }
+
+    const QUESTION_BANK = [
+      // 🎨 모양·이모지 (13)
+      qItem('em01','emoji','easy',['🍎','🍌','🍎','🍌','?'], ['🍌','🍎','🍇','🍊'], 1, '사과와 바나나가 번갈아 반복되는 AB 규칙이에요!'),
+      qItem('em02','emoji','easy',['⭐','🌙','⭐','🌙','?'], ['🌙','☀️','⭐','☁️'], 2, '별과 달이 한 번씩 번갈아 반복되는 AB 규칙이에요!'),
+      qItem('em03','emoji','easy',['🐶','🐱','🐶','🐱','?'], ['🐶','🐰','🐱','🐻'], 0, '강아지 다음 고양이, 다시 강아지 차례예요!'),
+      qItem('em04','emoji','easy',['❤️','💙','❤️','💙','?'], ['💚','❤️','💛','💙'], 1, '빨간 하트와 파란 하트가 번갈아 나오는 규칙이에요!'),
+      qItem('em05','emoji','easy',['☀️','☁️','🌈','☀️','☁️','?'], ['☀️','🌈','☔','☁️'], 1, '해-구름-무지개 3개가 한 묶음(ABC)으로 반복돼요!'),
+      qItem('em06','emoji','medium',['🔴','🔵','🔵','🔴','🔵','?'], ['🔴','🔵','🟡','🟢'], 1, '빨강 1번, 파랑 2번(ABB)이 묶음으로 반복돼요!'),
+      qItem('em07','emoji','medium',['🍎','🍎','🍌','🍎','🍎','?'], ['🍎','🍇','🍌','🍊'], 2, '사과 2번, 바나나 1번(AAB)이 반복돼요!'),
+      qItem('em08','emoji','medium',['🔺','🔺','🔵','🔵','🔺','🔺','?'], ['🔵','🔺','⭐','⬛'], 0, '세모 2번, 동그라미 2번(AABB)씩 짝지어 반복돼요!'),
+      qItem('em09','emoji','medium',['🍓','🍊','🍇','🍓','🍊','?'], ['🍓','🍇','🍎','🍊'], 1, '딸기-귤-포도 3가지 과일이 반복되는 ABC 규칙이에요!'),
+      qItem('em10','emoji','hard',['🍕','🍔','🍟','🍦','🍕','🍔','🍟','?'], ['🍕','🍔','🍦','🍟'], 2, '피자-버거-감자-아이스크림 4종(ABCD)이 반복돼요!'),
+      qItem('em11','emoji','hard',['🐶','🐱','🐰','🐰','🐶','🐱','🐰','?'], ['🐰','🐶','🐱','🐻'], 0, '강아지-고양이-토끼-토끼(ABCC) 4개 묶음이에요!'),
+      qItem('em12','emoji','hard',['🔴','🟡','🔴','🔵','🔴','🟡','🔴','?'], ['🟡','🔴','🔵','🟢'], 2, '홀수 칸은 빨강, 짝수 칸은 노랑과 파랑이 교대해요!'),
+      qItem('em13','emoji','hard',['🌱','🌿','🌳','🌱','🌿','🌳','🌱','?'], ['🌳','🌿','🌱','🍂'], 1, '새싹-잎-나무가 순서대로 반복돼요!'),
+
+      // 🔢 숫자 점프 (13)
+      qItem('nu01','number','easy',['1','2','3','4','?'], ['5','6','3','7'], 0, '앞 숫자에 +1씩 커지는 순서 규칙이에요!'),
+      qItem('nu02','number','easy',['2','4','6','8','?'], ['9','10','12','7'], 1, '짝수처럼 +2씩 뛰어 세는 규칙이에요!'),
+      qItem('nu03','number','easy',['10','20','30','?'], ['35','40','45','50'], 1, '십의 자리 숫자가 +10씩 커지는 규칙이에요!'),
+      qItem('nu04','number','easy',['5','10','15','20','?'], ['22','24','25','30'], 2, '앞 수에 +5씩 더해지는 규칙이에요!'),
+      qItem('nu05','number','easy',['6','5','4','3','?'], ['2','1','4','0'], 0, '거꾸로 -1씩 작아지는 카운트다운이에요!'),
+      qItem('nu06','number','medium',['3','6','9','12','?'], ['14','15','16','18'], 1, '3단 곱셈처럼 +3씩 커지는 규칙이에요!'),
+      qItem('nu07','number','medium',['4','8','12','16','?'], ['18','20','22','24'], 1, '앞 수에 +4씩 계속 더하는 규칙이에요!'),
+      qItem('nu08','number','medium',['20','18','16','14','?'], ['12','13','11','10'], 0, '짝수가 거꾸로 -2씩 줄어드는 규칙이에요!'),
+      qItem('nu09','number','medium',['100','90','80','70','?'], ['65','50','60','55'], 2, '큰 수에서 -10씩 줄어드는 규칙이에요!'),
+      qItem('nu10','number','hard',['2','4','8','16','?'], ['24','28','32','36'], 2, '앞 숫자에 ×2 두 배씩 커지는 규칙이에요!'),
+      qItem('nu11','number','hard',['1','2','4','7','11','?'], ['14','15','16','17'], 2, '+1, +2, +3, +4, +5처럼 점프량이 1씩 커져요!'),
+      qItem('nu12','number','hard',['1','1','2','3','5','?'], ['7','8','9','10'], 1, '바로 앞 두 수를 더하는 피보나치 수열이에요! (3+5=8)'),
+      qItem('nu13','number','hard',['1','4','9','16','?'], ['20','24','25','30'], 2, '1×1, 2×2, 3×3, 4×4 다음 5×5=25예요!'),
+
+      // 👏 몸짓·소리 (12)
+      qItem('bd01','body','easy',['쿵','짝','쿵','짝','?'], ['쿵','짝','탁','쉿'], 0, '쿵-짝이 번갈아 나오는 2박자 AB 리듬이에요!'),
+      qItem('bd02','body','easy',['👏','🦶','👏','🦶','?'], ['🦶','🤫','👏','✋'], 2, '박수(👏)-발(🦶)이 번갈아 나오는 리듬이에요!'),
+      qItem('bd03','body','easy',['만세','숙여','만세','숙여','?'], ['숙여','점프','만세','박수'], 2, '만세-숙여 동작이 번갈아 반복돼요!'),
+      qItem('bd04','body','easy',['짝','쉿','짝','쉿','?'], ['쿵','짝','탁','딱'], 1, '박수 짝, 입에 손가락 쉿! 번갈아 쳐요!'),
+      qItem('bd05','body','medium',['👏','👏','🦶','👏','👏','?'], ['👏','🦶','🤫','✋'], 1, '박수 2번, 발 1번(AAB)이 반복되는 리듬이에요!'),
+      qItem('bd06','body','medium',['쿵','쿵','짝','쿵','쿵','?'], ['쿵','탁','짝','쉿'], 2, '쿵-쿵-짝! 신나는 3박자 응원 리듬이에요!'),
+      qItem('bd07','body','medium',['탁','짝','짝','탁','짝','?'], ['탁','쿵','짝','쉿'], 2, '책상 탁 1번, 박수 짝 2번(ABB) 리듬이에요!'),
+      qItem('bd08','body','medium',['발','무릎','박수','발','무릎','?'], ['발','박수','무릎','손가락'], 1, '아래에서 위로 올라오는 3박자 바디 퍼커션!'),
+      qItem('bd09','body','hard',['쿵','짝','딱','쉿','쿵','짝','딱','?'], ['쿵','짝','딱','쉿'], 3, '쿵-짝-딱-쉿 4박자 마디가 그대로 반복돼요!'),
+      qItem('bd10','body','hard',['👏','👏','🦶','🙆','👏','👏','🦶','?'], ['🙆','👏','🦶','🤫'], 0, '짝-짝-쿵-만세 4박자 응원 리듬이에요!'),
+      qItem('bd11','body','hard',['탁','짝','탁','쿵','탁','짝','탁','?'], ['짝','탁','쿵','쉿'], 2, '책상 사이로 박수와 발구르기가 교대돼요!'),
+      qItem('bd12','body','hard',['쿵','쿵','짝','딱','쿵','쿵','짝','?'], ['딱','쿵','짝','쉿'], 0, '쿵-쿵-짝-딱 4박자 리듬이에요!'),
+
+      // 🧭 방향·색깔 (12)
+      qItem('dr01','dir','easy',['⬆️','⬇️','⬆️','⬇️','?'], ['⬇️','⬅️','⬆️','➡️'], 2, '위-아래가 번갈아 나오는 방향 규칙이에요!'),
+      qItem('dr02','dir','easy',['⬅️','➡️','⬅️','➡️','?'], ['⬅️','⬆️','⬇️','➡️'], 0, '왼쪽-오른쪽이 번갈아 나오는 규칙이에요!'),
+      qItem('dr03','dir','easy',['빨','노','초','빨','노','?'], ['파','빨','초','보'], 2, '신호등 색깔(빨-노-초)이 반복돼요!'),
+      qItem('dr04','dir','easy',['빨','파','빨','파','?'], ['노','빨','초','보'], 1, '빨강-파랑이 번갈아 나오는 AB 규칙이에요!'),
+      qItem('dr05','dir','medium',['⬆️','➡️','⬇️','?'], ['↗️','⬅️','↖️','⬆️'], 1, '시계 방향으로 90도씩 회전하는 규칙이에요!'),
+      qItem('dr06','dir','medium',['빨','주','노','초','?'], ['파','보','검','흰'], 0, '무지개 색깔 순서(빨-주-노-초-파)예요!'),
+      qItem('dr07','dir','medium',['↖','↗','↘','?'], ['⬆️','↙','⬇️','➡️'], 1, '대각선이 시계 방향으로 90도씩 돌아가요!'),
+      qItem('dr08','dir','medium',['🌑','🌓','🌕','?'], ['🌗','☀️','⭐','🌑'], 0, '달의 모양이 차고 기우는 순서예요!'),
+      qItem('dr09','dir','hard',['⬆️','⬅️','⬇️','?'], ['↗️','↙','➡️','⬇️'], 2, '반시계 방향으로 90도씩 회전해요!'),
+      qItem('dr10','dir','hard',['🔼','▶️','🔽','◀️','?'], ['🔼','⏹️','🔀','🔽'], 0, '삼각형 꼭짓점이 시계 방향으로 돌아가요!'),
+      qItem('dr11','dir','hard',['⬆️','↗️','➡️','↘️','?'], ['⬇️','⬅️','↖️','⬆️'], 0, '나침반 바늘처럼 45도씩 오른쪽으로 회전해요!'),
+      qItem('dr12','dir','hard',['초록','노랑','빨강','초록','노랑','?'], ['파랑','빨강','초록','노랑'], 1, '초록-노랑-빨강 신호등 거꾸로 반복이에요!'),
+
+      // 🔤 한글·일상 (12)
+      qItem('kr01','korean','easy',['가','나','다','라','?'], ['마','바','사','아'], 0, '한글 가나다 순서대로 이어지는 규칙이에요!'),
+      qItem('kr02','korean','easy',['월','화','수','목','?'], ['금','토','일','월'], 0, '일주일 요일 순서(월-화-수-목-금)예요!'),
+      qItem('kr03','korean','easy',['봄','여름','가을','?'], ['겨울','봄','낮','밤'], 0, '사계절 순서(봄-여름-가을-겨울)예요!'),
+      qItem('kr04','korean','easy',['도','레','미','파','?'], ['솔','라','시','도'], 0, '계이름이 한 음씩 올라가는 규칙이에요!'),
+      qItem('kr05','korean','medium',['ㄱ','ㄴ','ㄷ','ㄹ','?'], ['ㅁ','ㅂ','ㅅ','ㅇ'], 0, '한글 자음 순서(기역-니은-디귿-리을-미음)예요!'),
+      qItem('kr06','korean','medium',['도','미','솔','도','미','?'], ['레','파','솔','라'], 2, '한 음씩 건너뛴 도-미-솔 화음 반복이에요!'),
+      qItem('kr07','korean','medium',['아침','점심','저녁','아침','점심','?'], ['새벽','저녁','밤','낮'], 1, '하루 세 끼 시간 순서가 반복돼요!'),
+      qItem('kr08','korean','medium',['A','B','C','D','?'], ['E','F','G','H'], 0, '영어 알파벳 순서대로 이어져요!'),
+      qItem('kr09','korean','hard',['가','다','마','사','?'], ['아','자','차','카'], 1, '나, 라, 바를 하나씩 건너뛴 자음 규칙이에요!'),
+      qItem('kr10','korean','hard',['A','C','E','G','?'], ['H','I','J','K'], 1, 'B, D, F, H를 하나씩 건너뛴 알파벳이에요!'),
+      qItem('kr11','korean','hard',['일','삼','오','칠','?'], ['팔','구','십','육'], 1, '홀수 한글 숫자(1,3,5,7,9) 순서예요!'),
+      qItem('kr12','korean','hard',['자','축','인','묘','?'], ['진','사','오','미'], 0, '십이지 순서(쥐-소-호랑이-토끼-용)예요!')
+    ];
+
+    function prepareShuffledQuestion(rawQ) {
+      const correctText = rawQ.options[rawQ.answerIdx];
+      const uniqueOpts = Array.from(new Set(rawQ.options));
+      const fillers = ['★', '◆', '?', '0', '99'];
+      let fi = 0;
+      while (uniqueOpts.length < 4) {
+        if (!uniqueOpts.includes(fillers[fi])) uniqueOpts.push(fillers[fi]);
+        fi++;
+      }
+      const shuffled = shuffle(uniqueOpts.slice(0, 4));
+      return {
+        ...rawQ,
+        seq: rawQ.seq.slice(),
+        options: shuffled,
+        answerIdx: shuffled.indexOf(correctText)
+      };
+    }
+
+    function generateAutoQuestion(catId, diff) {
+      const id = 'auto_' + catId + '_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+      if (catId === 'number') {
+        const step = diff === 'easy' ? shuffle([1, 2, 5, 10])[0] : diff === 'medium' ? shuffle([3, 4, 6, -2, -5])[0] : shuffle([2, 3])[0];
+        if (diff === 'hard') {
+          const start = shuffle([1, 2, 3])[0];
+          const vals = [0, 1, 2, 3].map(i => start * Math.pow(step, i));
+          const ans = start * Math.pow(step, 4);
+          return prepareShuffledQuestion(qItem(id, 'number', 'hard', [...vals.map(String), '?'], [String(ans), String(ans - step * 2), String(ans + step * 3), String(ans - 1)], 0, `앞 숫자에 ×${step}씩 곱하는 규칙이에요!`));
+        }
+        const start = step > 0 ? Math.floor(Math.random() * 10) + 1 : 30 + Math.floor(Math.random() * 20);
+        const vals = [0, 1, 2, 3].map(i => start + step * i);
+        const ans = start + step * 4;
+        return prepareShuffledQuestion(qItem(id, 'number', diff, [...vals.map(String), '?'], [String(ans), String(ans + 1), String(ans - 2), String(ans + Math.abs(step))], 0, `앞 수에서 ${step > 0 ? '+' + step + '씩 커지는' : step + '씩 작아지는'} 규칙이에요!`));
+      }
+      const pool = ['🍎','🍌','🍇','🍊','🍓','🐶','🐱','🐰','🐻','🐸','⭐','🌙','☀️','🌈','🍀','🎈'];
+      const [a, b, c, d, e] = shuffle(pool);
+      if (diff === 'easy') return prepareShuffledQuestion(qItem(id, 'emoji', 'easy', [a, b, a, b, '?'], [a, b, c, d], 0, `${a}와 ${b}가 번갈아 나오는 AB 규칙이에요!`));
+      if (diff === 'medium') return prepareShuffledQuestion(qItem(id, 'emoji', 'medium', [a, a, b, a, a, '?'], [b, a, c, d], 0, `${a} 2번, ${b} 1번(AAB) 반복 규칙이에요!`));
+      return prepareShuffledQuestion(qItem(id, 'emoji', 'hard', [a, b, c, d, a, b, c, '?'], [d, a, b, e], 0, `${a}-${b}-${c}-${d} 4개 묶음이 반복돼요!`));
+    }
+
+    /* =========================================================================
+       3. Web Audio API 정확한 비트 스케줄러 (25ms interval / 100ms lookahead)
+       ========================================================================= */
+    const AudioEngine = {
+      ctx: null,
+      muted: false,
+      running: false,
+      schedulerId: null,
+      visualTimeouts: [],
+      nextTime: 0,
+      step8th: 0,
+      getBpm: () => 96,
+      getTheme: () => 'drum',
+      onBeat: null,
+
+      ensure() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      },
+
+      now() {
+        if (this.ctx && this.ctx.state === 'running' && !this.muted) {
+          return this.ctx.currentTime;
+        }
+        return performance.now() / 1000;
+      },
+
+      clearVisual() {
+        this.visualTimeouts.forEach(id => clearTimeout(id));
+        this.visualTimeouts = [];
+      },
+
+      start(onBeatCb) {
+        this.stop();
+        const ctx = this.ensure();
+        this.onBeat = onBeatCb || null;
+        this.running = true;
+        this.step8th = 0;
+        this.nextTime = (ctx ? ctx.currentTime : performance.now() / 1000) + 0.05;
+        this.schedulerId = setInterval(() => this.tick(), 25);
+      },
+
+      stop() {
+        this.running = false;
+        if (this.schedulerId) {
+          clearInterval(this.schedulerId);
+          this.schedulerId = null;
+        }
+        this.clearVisual();
+        this.onBeat = null;
+      },
+
+      tick() {
+        if (!this.running) return;
+        const cur = this.ctx ? this.ctx.currentTime : performance.now() / 1000;
+        const lookahead = 0.1;
+        while (this.nextTime < cur + lookahead) {
+          const s = this.step8th;
+          const t = this.nextTime;
+          if (this.ctx && !this.muted) this.playPattern(s % 8, t);
+          if (s % 2 === 0 && this.onBeat) {
+            const qBeat = Math.floor(s / 2);
+            const delay = Math.max(0, (t - cur) * 1000);
+            const tid = setTimeout(() => {
+              if (this.running && this.onBeat) this.onBeat(qBeat, t);
+            }, delay);
+            this.visualTimeouts.push(tid);
+          }
+          const secPer8th = (60 / Math.max(60, Math.min(180, this.getBpm()))) / 2;
+          this.nextTime += secPer8th;
+          this.step8th++;
+        }
+      },
+
+      playPattern(step, t) {
+        const theme = this.getTheme();
+        if (theme === 'drum') {
+          if (step === 0 || step === 4) this.kick(t, 0.52);
+          if (step === 2 || step === 6) this.snare(t, 0.26);
+          this.hihat(t, step % 2 === 0 ? 0.1 : 0.05);
+          if (step === 0) this.bass(t, 130.81, 0.2);
+          if (step === 4) this.bass(t, 164.81, 0.2);
+        } else if (theme === 'marimba') {
+          const pent = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33, 783.99, 1046.5];
+          this.marimba(t, pent[step], step % 2 === 0 ? 0.17 : 0.1);
+          if (step === 0 || step === 4) this.bass(t, step === 0 ? 130.81 : 146.83, 0.18);
+        } else {
+          if (step === 0 || step === 4) this.kick(t, 0.48);
+          if (step === 2 || step === 6) {
+            this.snare(t, 0.32);
+            this.snare(t + 0.014, 0.22);
+          }
+          if (step === 7) this.wood(t, 0.2);
+        }
+      },
+
+      kick(t, v) {
+        const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.13);
+        g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.18);
+      },
+      snare(t, v) {
+        const c = this.ctx, n = Math.floor(c.sampleRate * 0.09);
+        const buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+        const src = c.createBufferSource(); src.buffer = buf;
+        const fl = c.createBiquadFilter(); fl.type = 'highpass'; fl.frequency.value = 1150;
+        const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+        src.connect(fl); fl.connect(g); g.connect(c.destination); src.start(t); src.stop(t + 0.1);
+      },
+      hihat(t, v) {
+        const c = this.ctx, n = Math.floor(c.sampleRate * 0.04);
+        const buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+        for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+        const src = c.createBufferSource(); src.buffer = buf;
+        const fl = c.createBiquadFilter(); fl.type = 'highpass'; fl.frequency.value = 6500;
+        const g = c.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+        src.connect(fl); fl.connect(g); g.connect(c.destination); src.start(t); src.stop(t + 0.045);
+      },
+      bass(t, f, v) {
+        const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.24);
+      },
+      marimba(t, f, v) {
+        const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.24);
+      },
+      wood(t, v) {
+        const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(920, t); o.frequency.exponentialRampToValueAtTime(480, t + 0.04);
+        g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.06);
+      },
+
+      tone(f, dur, type = 'sine', vol = 0.14, delay = 0) {
+        if (this.muted) return;
+        const c = this.ensure();
+        if (!c) return;
+        const t = c.currentTime + delay;
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = type; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(vol, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+      },
+
+      sfxTap(laneIdx) {
+        const pitches = [392, 440, 523.25, 659.25];
+        this.tone(pitches[laneIdx] || 440, 0.08, 'triangle', 0.12);
+      },
+      sfxCountdown(isGo) {
+        if (isGo) {
+          this.tone(523.25, 0.14, 'triangle', 0.2, 0);
+          this.tone(783.99, 0.28, 'triangle', 0.22, 0.06);
+        } else {
+          this.tone(587.33, 0.12, 'sine', 0.18);
+        }
+      },
+      sfxPerfect() {
+        this.tone(523.25, 0.14, 'triangle', 0.18, 0);
+        this.tone(659.25, 0.14, 'triangle', 0.18, 0.05);
+        this.tone(783.99, 0.18, 'triangle', 0.2, 0.1);
+        this.tone(1046.5, 0.28, 'sine', 0.18, 0.15);
+      },
+      sfxGreat() {
+        this.tone(523.25, 0.14, 'triangle', 0.16, 0);
+        this.tone(659.25, 0.2, 'triangle', 0.18, 0.06);
+      },
+      sfxGood() {
+        this.tone(493.88, 0.18, 'sine', 0.15);
+      },
+      sfxMiss() {
+        this.tone(220, 0.18, 'sawtooth', 0.09, 0);
+        this.tone(175, 0.25, 'sawtooth', 0.08, 0.08);
+      },
+      sfxFever() {
+        [523.25, 659.25, 783.99, 987.77, 1046.5].forEach((n, i) => this.tone(n, 0.2, 'triangle', 0.16, i * 0.05));
+      },
+      sfxBonus() {
+        this.tone(740, 0.09, 'sine', 0.14);
+      },
+      sfxFanfare() {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) => this.tone(n, 0.28, 'triangle', 0.19, i * 0.09));
+      }
+    };
+
+    /* =========================================================================
+       4. 앱 상태 관리
+       ========================================================================= */
+    const state = {
+      screen: 'lobby',      // 'lobby' | 'play' | 'result'
+      mode: 'bar',          // 'bar' | 'call'
+      barSubMode: 'answer', // 'answer' | 'full'
+      judgeStyle: 'both',   // 'both' | 'slots' | 'band'
+      speedMult: 1.0,       // 0.75 | 1.0 | 1.35
+
+      selectedCats: ['emoji', 'number', 'body', 'dir', 'korean'],
+      difficulty: 'easy',
+      totalQuestions: 8,    // 5 | 8 | 10 | 15 | 0
+      bpm: 96,
+      beatTheme: 'drum',
+      autoAdvance: true,
+      showChoicesInCall: true,
+      showHint: false,
+
+      teamCount: 0,
+      teamNames: ['1모둠', '2모둠', '3모둠', '4모둠', '5모둠', '6모둠'],
+      teamScores: [0, 0, 0, 0, 0, 0],
+      activeTeamIdx: 0,
+
+      customQuestions: [],
+      editingCustomId: null,
+
+      deck: [],
+      qIndex: 0,
+      currentQ: null,
+      paused: false,
+      countdownText: '',
+      resolved: false,
+      revealed: false,
+
+      score: 0,
+      correctCount: 0,
+      combo: 0,
+      maxCombo: 0,
+      wasFever: false,
+      judgments: { PERFECT: 0, GREAT: 0, GOOD: 0, MISS: 0 },
+      history: [],
+      resultFilter: 'ALL',
+
+      notes: [],
+      rafId: null,
+      demoRafId: null,
+      nextNoteUid: 1,
+      beatCountInQ: 0,
+      highlightedSeqIdx: -1,
+      cueBanner: '준비~ 하나, 둘, 셋, 넷!',
+      autoNextTimer: null
+    };
+
+    let confirmCb = null;
+    AudioEngine.getBpm = () => state.bpm;
+    AudioEngine.getTheme = () => state.beatTheme;
+
+    /* =========================================================================
+       5. localStorage & 공통 유틸
+       ========================================================================= */
+    function loadCustom() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_STORAGE_KEY);
+        state.customQuestions = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        state.customQuestions = [];
+      }
+    }
+
+    function persistCustom() {
+      try {
+        localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(state.customQuestions));
+      } catch (e) {}
+    }
+
+    function showToast(msg, tone = 'emerald') {
+      const box = document.getElementById('toast-container');
+      const map = {
+        emerald: 'bg-emerald-500 text-white border-emerald-200',
+        sky: 'bg-sky-500 text-white border-sky-200',
+        rose: 'bg-rose-500 text-white border-rose-200',
+        amber: 'bg-amber-400 text-slate-900 border-amber-200'
+      };
+      const el = document.createElement('div');
+      el.className = `px-5 py-2.5 rounded-full border-2 shadow-xl font-display text-sm sm:text-base transition-all duration-200 opacity-0 translate-y-2 ${map[tone] || map.emerald}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 220);
+      }, 2100);
+    }
+
+    function openConfirm(title, desc, cb) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      confirmCb = cb;
+      const m = document.getElementById('confirm-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function resolveConfirm(ok) {
+      const m = document.getElementById('confirm-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      if (ok && confirmCb) confirmCb();
+      confirmCb = null;
+    }
+
+    function toggleMute() {
+      AudioEngine.muted = !AudioEngine.muted;
+      render();
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+      AudioEngine.sfxTap(2);
+    }
+
+    function launchConfetti() {
+      const cols = ['#FF6B8B', '#FFC93C', '#2DD4BF', '#38BDF8', '#A78BFA'];
+      for (let i = 0; i < 48; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece rounded-full';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.width = (8 + Math.random() * 8) + 'px';
+        p.style.height = (8 + Math.random() * 8) + 'px';
+        p.style.backgroundColor = cols[i % cols.length];
+        p.style.animationDuration = (1.6 + Math.random() * 1.2) + 's';
+        p.style.animationDelay = (Math.random() * 0.35) + 's';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3200);
+      }
+    }
+
+    function setJudgeStyle(styleId) {
+      state.judgeStyle = styleId;
+      AudioEngine.sfxTap(1);
+      if (state.screen === 'play' && state.mode === 'bar') {
+        applyJudgeStyleClasses();
+      } else {
+        render();
+      }
+    }
+
+    function applyJudgeStyleClasses() {
+      const band = document.getElementById('judge-band-strip');
+      const slots = document.querySelectorAll('.receptor-slot');
+      const showBand = state.judgeStyle === 'both' || state.judgeStyle === 'band';
+      const showSlots = state.judgeStyle === 'both' || state.judgeStyle === 'slots';
+
+      if (band) band.style.display = showBand ? 'block' : 'none';
+      slots.forEach(s => {
+        s.style.opacity = showSlots ? '1' : '0';
+        s.style.pointerEvents = 'auto'; // band 모드에서도 슬롯 영역 터치 가능!
+      });
+
+      document.querySelectorAll('[data-jstyle-btn]').forEach(btn => {
+        const active = btn.dataset.jstyleBtn === state.judgeStyle;
+        btn.classList.toggle('bg-slate-800', active);
+        btn.classList.toggle('text-amber-300', active);
+        btn.classList.toggle('border-slate-800', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('border-slate-200', !active);
+      });
+    }
+
+    /* =========================================================================
+       6. 덱 생성 & 게임 시작/종료
+       ========================================================================= */
+    function buildDeck(customSourceDeck = null) {
+      if (customSourceDeck && customSourceDeck.length) {
+        return shuffle(customSourceDeck.map(q => prepareShuffledQuestion(q)));
+      }
+      let pool = [];
+      if (state.selectedCats.includes('custom')) {
+        pool.push(...state.customQuestions.filter(q => q.difficulty === state.difficulty));
+      }
+      pool.push(...QUESTION_BANK.filter(q =>
+        state.selectedCats.includes(q.category) && q.difficulty === state.difficulty
+      ));
+      const target = state.totalQuestions === 0 ? pool.length : state.totalQuestions;
+      if (pool.length < target) {
+        const other = QUESTION_BANK.filter(q =>
+          state.selectedCats.includes(q.category) && q.difficulty !== state.difficulty
+        );
+        pool.push(...shuffle(other));
+      }
+      while (pool.length < target) {
+        const cat = shuffle(state.selectedCats.filter(c => c === 'number' || c === 'emoji'))[0] || 'number';
+        pool.push(generateAutoQuestion(cat, state.difficulty));
+      }
+      return shuffle(pool).slice(0, Math.max(1, target)).map(q => prepareShuffledQuestion(q));
+    }
+
+    function stopAllLoops() {
+      AudioEngine.stop();
+      if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+      if (state.demoRafId) { cancelAnimationFrame(state.demoRafId); state.demoRafId = null; }
+      if (state.autoNextTimer) { clearTimeout(state.autoNextTimer); state.autoNextTimer = null; }
+      state.notes = [];
+    }
+
+    function startGame(sourceDeck = null) {
+      stopAllLoops();
+      AudioEngine.ensure();
+
+      state.deck = buildDeck(sourceDeck);
+      state.qIndex = 0;
+      state.score = 0;
+      state.correctCount = 0;
+      state.combo = 0;
+      state.maxCombo = 0;
+      state.wasFever = false;
+      state.judgments = { PERFECT: 0, GREAT: 0, GOOD: 0, MISS: 0 };
+      state.teamScores = [0, 0, 0, 0, 0, 0];
+      state.activeTeamIdx = 0;
+      state.history = [];
+      state.paused = false;
+      state.screen = 'play';
+
+      if (state.mode === 'bar') runCountdownThenLoad();
+      else loadQuestion();
+    }
+
+    function runCountdownThenLoad() {
+      const seq = ['3', '2', '1', 'START!'];
+      let i = 0;
+      state.countdownText = seq[0];
+      state.currentQ = state.deck[0];
+      state.resolved = false;
+      render();
+      AudioEngine.sfxCountdown(false);
+
+      const timer = setInterval(() => {
+        if (state.screen !== 'play') { clearInterval(timer); return; }
+        i++;
+        if (i < seq.length) {
+          state.countdownText = seq[i];
+          const cd = document.getElementById('countdown-overlay-text');
+          if (cd) cd.textContent = seq[i];
+          AudioEngine.sfxCountdown(seq[i] === 'START!');
+        } else {
+          clearInterval(timer);
+          state.countdownText = '';
+          loadQuestion();
+        }
+      }, 600);
+    }
+
+    function loadQuestion() {
+      stopAllLoops();
+      if (state.qIndex >= state.deck.length) {
+        finishGame();
+        return;
+      }
+      state.currentQ = state.deck[state.qIndex];
+      state.resolved = false;
+      state.revealed = false;
+      state.showHint = false;
+      state.highlightedSeqIdx = -1;
+      state.beatCountInQ = 0;
+      state.notes = [];
+      state.cueBanner = state.mode === 'bar'
+        ? (state.barSubMode === 'full' ? '🔥 앞 박자 예고 바도 쳐 보세요!' : '👀 투명 슬롯에 막대 바가 쏙 들어올 때 딱! 누르세요!')
+        : '준비~ 하나, 둘, 셋, 넷!';
+
+      render();
+      if (state.paused) return;
+
+      if (state.mode === 'bar') {
+        scheduleBarNotesForQuestion();
+        startBarBeatClock();
+        startHighwayRAF();
+      } else {
+        startCallBeatLoop();
+      }
+    }
+
+    /* =========================================================================
+       7. 🎹 1:1 동높이 투명 슬롯 & 막대 바 물리 엔진 (60fps RAF)
+       ========================================================================= */
+    function getTravelTimeSec() {
+      const beatSec = 60 / Math.max(60, state.bpm);
+      return (beatSec * 4) / state.speedMult;
+    }
+
+    function scheduleBarNotesForQuestion() {
+      const q = state.currentQ;
+      if (!q) return;
+      const now = AudioEngine.now();
+      const beatSec = 60 / Math.max(60, state.bpm);
+      const travelSec = getTravelTimeSec();
+      const layer = document.getElementById('note-layer');
+      if (layer) layer.innerHTML = '';
+      state.notes = [];
+
+      let optionBeatOffset = 4.6;
+      if (state.barSubMode === 'full') {
+        const previewItems = q.seq.filter(x => x !== '?').slice(0, 4);
+        previewItems.forEach((txt, idx) => {
+          const lane = idx % 4;
+          const targetTime = now + travelSec + beatSec * (idx * 0.85);
+          createNoteObject(lane, txt, targetTime, 'preview', false);
+        });
+        optionBeatOffset = previewItems.length * 0.85 + 2.2;
+      }
+
+      const optionTargetTime = now + travelSec + beatSec * (optionBeatOffset - 3.0);
+      q.options.forEach((optText, laneIdx) => {
+        createNoteObject(laneIdx, optText, optionTargetTime, 'option', laneIdx === q.answerIdx);
+      });
+    }
+
+    function createNoteObject(lane, text, targetTime, type, isCorrect) {
+      const layer = document.getElementById('note-layer');
+      const ln = LANES[lane];
+      const el = document.createElement('div');
+      const isPreview = type === 'preview';
+
+      el.className = `note-bar font-display font-bold text-white ${isPreview ? 'preview-bar' : ''}`;
+      el.style.left = `calc(${lane * 25}% + 1.5%)`;
+      el.style.width = '22%';
+      el.style.background = isPreview
+        ? `linear-gradient(180deg, rgba(255,255,255,0.42) 0%, ${ln.color} 100%)`
+        : ln.bgGrad;
+      el.style.boxShadow = `0 0 18px ${ln.glow}, 0 6px 0 rgba(15,23,42,0.32)`;
+      el.style.transform = 'translate3d(0, -140px, 0)';
+      el.innerHTML = isPreview
+        ? `<span class="text-base sm:text-xl truncate px-1 drop-shadow">${esc(text)}</span>`
+        : `<span class="text-xl sm:text-3xl truncate px-1.5 drop-shadow">${esc(text)}</span>`;
+
+      if (layer) layer.appendChild(el);
+
+      state.notes.push({
+        id: state.nextNoteUid++,
+        lane,
+        text,
+        targetTime,
+        type,
+        isCorrect,
+        hit: false,
+        missed: false,
+        el
+      });
+    }
+
+    function startBarBeatClock() {
+      AudioEngine.start((qBeat) => {
+        if (state.paused || state.screen !== 'play' || state.mode !== 'bar') return;
+        const b = qBeat % 4;
+        const seqLen = state.currentQ ? state.currentQ.seq.length : 1;
+        state.highlightedSeqIdx = state.beatCountInQ % seqLen;
+        state.beatCountInQ++;
+
+        document.querySelectorAll('[data-seq-idx]').forEach(el => {
+          el.classList.toggle('beat-pop', Number(el.dataset.seqIdx) === state.highlightedSeqIdx);
+        });
+        document.querySelectorAll('[data-beat-dot]').forEach(el => {
+          const on = Number(el.dataset.beatDot) === b;
+          el.classList.toggle('bg-amber-400', on);
+          el.classList.toggle('scale-125', on);
+          el.classList.toggle('bg-slate-200', !on);
+        });
+      });
+    }
+
+    /* 핵심: barTopY === slotTopY (1:1 정확 정렬) + 동적 투명도 & Lock-On 조명 */
+    function startHighwayRAF() {
+      if (state.rafId) cancelAnimationFrame(state.rafId);
+
+      const loop = () => {
+        if (state.screen !== 'play' || state.mode !== 'bar' || state.paused) return;
+
+        const track = document.getElementById('highway-track');
+        if (!track) return;
+
+        const trackH = track.clientHeight || 400;
+        const barH = getBarHeight();
+        const slotBottom = getSlotBottom();
+        const slotTopY = trackH - slotBottom - barH; // 리셉터 슬롯의 정확한 top Y
+        const spawnY = -barH;
+        const travelPx = slotTopY - spawnY; // exact travel distance so barTopY === slotTopY at targetTime
+        const travelSec = getTravelTimeSec();
+        const now = AudioEngine.now();
+
+        let missedOptionNow = false;
+        // 각 레인별 가장 가까운 접근 remainingMs 추적
+        const laneClosestMs = [Infinity, Infinity, Infinity, Infinity];
+        let anyLockOn = false;
+
+        for (const n of state.notes) {
+          if (n.hit || n.missed) continue;
+          const dt = n.targetTime - now; // 양수: 도착 전, 0: 정확히 일치, 음수: 지나침
+          const remainingMs = dt * 1000;
+          const progress = 1 - dt / travelSec;
+
+          // 옵션 막대 바는 슬롯 top과 1:1 완전 일치, 예고 바(더 얇음)는 중앙 정렬
+          let y = spawnY + progress * travelPx;
+          if (n.type === 'preview') {
+            const previewH = barH * 0.72;
+            y += (barH - previewH) / 2;
+          }
+
+          if (y < -barH - 40 || y > trackH + 80) {
+            n.el.style.visibility = 'hidden';
+          } else {
+            n.el.style.visibility = 'visible';
+            n.el.style.transform = `translate3d(0, ${y}px, 0)`;
+          }
+
+          if (Math.abs(remainingMs) < Math.abs(laneClosestMs[n.lane])) {
+            laneClosestMs[n.lane] = remainingMs;
+          }
+
+          if (dt < -0.54) {
+            if (n.type === 'preview') {
+              n.missed = true;
+              n.el.remove();
+            } else if (!state.resolved) {
+              missedOptionNow = true;
+            }
+          }
+        }
+
+        // 동적 투명도 & PERFECT! Lock-On 조명 업데이트
+        for (let lane = 0; lane < 4; lane++) {
+          const slotEl = document.getElementById(`receptor-slot-${lane}`);
+          if (!slotEl) continue;
+          const ln = LANES[lane];
+          const ms = laneClosestMs[lane];
+          const absMs = Math.abs(ms);
+
+          // 420ms -> 0ms 근접도 (0..1)
+          const prox = (!state.resolved && ms <= 420 && ms >= -140)
+            ? Math.max(0, Math.min(1, 1 - (Math.max(0, ms) / 420)))
+            : 0;
+          const isLockOn = !state.resolved && absMs <= 95;
+          if (isLockOn) anyLockOn = true;
+
+          // resting fill 0.20 -> approach 0.48 -> lock-on 0.54
+          const alpha = isLockOn ? 0.54 : (0.20 + prox * 0.28);
+          slotEl.style.backgroundColor = `rgba(${ln.rgb}, ${alpha.toFixed(3)})`;
+
+          if (isLockOn) {
+            slotEl.style.borderStyle = 'solid';
+            slotEl.style.borderColor = '#FFFFFF';
+            slotEl.style.boxShadow = `0 0 0 3px rgba(255,255,255,0.94), 0 0 26px rgba(${ln.rgb}, 0.90)`;
+            slotEl.classList.add('has-overlap');
+          } else if (prox > 0.22) {
+            slotEl.style.borderStyle = 'solid';
+            slotEl.style.borderColor = `rgba(${ln.rgb}, ${(0.65 + prox * 0.35).toFixed(2)})`;
+            slotEl.style.boxShadow = `0 0 ${Math.round(prox * 18)}px rgba(${ln.rgb}, ${(prox * 0.6).toFixed(2)})`;
+            slotEl.classList.add('has-overlap');
+          } else {
+            slotEl.style.borderStyle = 'dashed';
+            slotEl.style.borderColor = `rgba(${ln.rgb}, 0.65)`;
+            slotEl.style.boxShadow = 'none';
+            slotEl.classList.remove('has-overlap');
+          }
+        }
+
+        // 가로 띠 & 좌우 "딱! / NOW!" 배지 토글
+        const band = document.getElementById('judge-band-strip');
+        if (band) band.classList.toggle('lock-on', anyLockOn);
+        const badgeL = document.getElementById('lock-badge-left');
+        const badgeR = document.getElementById('lock-badge-right');
+        if (badgeL) badgeL.classList.toggle('show', anyLockOn);
+        if (badgeR) badgeR.classList.toggle('show', anyLockOn);
+
+        if (missedOptionNow && !state.resolved) {
+          handleBarJudgment('MISS', null, 'MISS');
+        }
+
+        state.rafId = requestAnimationFrame(loop);
+      };
+
+      state.rafId = requestAnimationFrame(loop);
+    }
+
+    /* 로비 미니 프리뷰 애니메이션 (실제 선택된 judgeStyle & 동적 투명도 즉시 반영!) */
+    function startLobbyDemoRAF() {
+      if (state.demoRafId) cancelAnimationFrame(state.demoRafId);
+      const startTime = performance.now();
+
+      const loop = (ts) => {
+        if (state.screen !== 'lobby') return;
+        const box = document.getElementById('lobby-preview-track');
+        if (!box) return;
+        const boxH = box.clientHeight || 240;
+        const barH = 36;
+        const slotBottom = 12;
+        const slotTopY = boxH - slotBottom - barH;
+        const spawnY = -barH;
+        const travelPx = slotTopY - spawnY;
+        const cycleSec = 2.6;
+        const elapsed = (ts - startTime) / 1000;
+
+        let anyLock = false;
+        for (let lane = 0; lane < 4; lane++) {
+          const offset = lane * 0.65;
+          const phase = ((elapsed + offset) % cycleSec) / cycleSec; // 0 -> 1.0 (1.0 == slot arrival)
+          const pMapped = phase * 1.18; // allow brief pass-through
+          const y = spawnY + pMapped * travelPx;
+          const bar = document.getElementById(`demo-bar-${lane}`);
+          if (bar) {
+            bar.style.transform = `translate3d(0, ${y}px, 0)`;
+            bar.style.opacity = pMapped > 1.08 ? '0' : '0.98';
+          }
+
+          const dSlot = document.getElementById(`demo-slot-${lane}`);
+          if (dSlot) {
+            const ln = LANES[lane];
+            const distFromExact = Math.abs(pMapped - 1.0);
+            const prox = (pMapped <= 1.06 && pMapped >= 0.65) ? Math.max(0, 1 - distFromExact / 0.35) : 0;
+            const lock = distFromExact <= 0.085;
+            if (lock) anyLock = true;
+            const alpha = lock ? 0.56 : (0.20 + prox * 0.28);
+            dSlot.style.backgroundColor = `rgba(${ln.rgb}, ${alpha.toFixed(2)})`;
+            dSlot.style.borderStyle = (lock || prox > 0.25) ? 'solid' : 'dashed';
+            dSlot.style.borderColor = lock ? '#FFFFFF' : `rgba(${ln.rgb}, ${(0.65 + prox * 0.35).toFixed(2)})`;
+            dSlot.style.boxShadow = lock ? `0 0 0 2.5px rgba(255,255,255,0.92), 0 0 18px rgba(${ln.rgb},0.85)` : 'none';
+          }
+        }
+        const dBadge = document.getElementById('demo-lock-badge');
+        if (dBadge) dBadge.classList.toggle('show', anyLock);
+
+        state.demoRafId = requestAnimationFrame(loop);
+      };
+
+      state.demoRafId = requestAnimationFrame(loop);
+    }
+
+    /* 레인 타건 */
+    function hitLane(laneIdx) {
+      if (state.screen !== 'play' || state.mode !== 'bar' || state.paused || state.countdownText) return;
+      if (laneIdx < 0 || laneIdx > 3) return;
+
+      flashLaneFeedback(laneIdx);
+      AudioEngine.sfxTap(laneIdx);
+
+      if (state.resolved) return;
+
+      const now = AudioEngine.now();
+      const beatSec = 60 / Math.max(60, state.bpm);
+
+      // 1) 예고 보너스 바 체크
+      const previewNote = state.notes.find(n =>
+        n.type === 'preview' && !n.hit && !n.missed && n.lane === laneIdx && Math.abs(n.targetTime - now) <= 0.45
+      );
+      if (previewNote) {
+        previewNote.hit = true;
+        previewNote.el.remove();
+        state.combo++;
+        state.maxCombo = Math.max(state.maxCombo, state.combo);
+        const bonus = 10;
+        state.score += bonus;
+        if (state.teamCount > 0) state.teamScores[state.activeTeamIdx] += bonus;
+        spawnSlotBurst(laneIdx, '#FDE047');
+        spawnFloatJudge(laneIdx, `리듬 +${bonus}!`, 'amber');
+        AudioEngine.sfxBonus();
+        updateHudNumbers();
+        return;
+      }
+
+      // 2) 보기(option) 막대 바 체크
+      const optNote = state.notes.find(n => n.type === 'option' && n.lane === laneIdx && !n.hit);
+      if (!optNote) return;
+
+      const rawDt = now - optNote.targetTime;
+      const absDt = Math.abs(rawDt);
+
+      // 너무 이른 오터치 방지
+      if (rawDt < -0.55) {
+        spawnFloatJudge(laneIdx, '조금만 더 기다려요!', 'sky');
+        return;
+      }
+
+      if (!optNote.isCorrect) {
+        handleBarJudgment('MISS', laneIdx, '오답 레인!');
+        return;
+      }
+
+      const pWin = Math.min(0.17, beatSec * 0.28);
+      const grWin = Math.min(0.30, beatSec * 0.48);
+      const gdWin = Math.min(0.48, beatSec * 0.72);
+      const timingTag = absDt > 0.08 ? (rawDt < 0 ? 'FAST' : 'SLOW') : '';
+
+      if (absDt <= pWin) handleBarJudgment('PERFECT', laneIdx, timingTag);
+      else if (absDt <= grWin) handleBarJudgment('GREAT', laneIdx, timingTag);
+      else if (absDt <= gdWin) handleBarJudgment('GOOD', laneIdx, timingTag);
+      else handleBarJudgment('GOOD', laneIdx, timingTag);
+    }
+
+    function handleBarJudgment(grade, hitLaneIdx, timingTag = '') {
+      if (state.resolved) return;
+      state.resolved = true;
+
+      const q = state.currentQ;
+      const ansLane = q.answerIdx;
+
+      state.notes.forEach(n => {
+        if (n.type === 'option') {
+          n.hit = true;
+          n.el.style.transition = 'transform 0.2s ease, opacity 0.2s ease';
+          n.el.style.opacity = '0';
+          setTimeout(() => n.el.remove(), 220);
+        }
+      });
+
+      const isCorrect = grade !== 'MISS';
+      state.judgments[grade]++;
+
+      if (isCorrect) {
+        state.combo++;
+        state.maxCombo = Math.max(state.maxCombo, state.combo);
+        state.correctCount++;
+        const isFever = state.combo >= 5;
+        if (isFever && !state.wasFever) {
+          state.wasFever = true;
+          AudioEngine.sfxFever();
+          showToast('🔥 FEVER 발동! 점수 ×1.5 배수!', 'amber');
+        }
+        const base = grade === 'PERFECT' ? 150 : grade === 'GREAT' ? 110 : 80;
+        const gained = Math.round(base * (isFever ? 1.5 : 1));
+        state.score += gained;
+        if (state.teamCount > 0) state.teamScores[state.activeTeamIdx] += gained;
+
+        spawnSlotBurst(ansLane, grade === 'PERFECT' ? '#FDE047' : grade === 'GREAT' ? '#34D399' : '#38BDF8');
+        const tagStr = timingTag ? ` · ${timingTag}` : '';
+        spawnFloatJudge(ansLane, `${grade}! +${gained}${tagStr}`, grade === 'PERFECT' ? 'amber' : 'emerald');
+
+        if (grade === 'PERFECT') AudioEngine.sfxPerfect();
+        else if (grade === 'GREAT') AudioEngine.sfxGreat();
+        else AudioEngine.sfxGood();
+      } else {
+        state.combo = 0;
+        state.wasFever = false;
+        const track = document.getElementById('highway-track');
+        if (track) {
+          track.classList.remove('shake-now');
+          void track.offsetWidth;
+          track.classList.add('shake-now');
+        }
+        spawnFloatJudge(hitLaneIdx !== null ? hitLaneIdx : ansLane, 'MISS!', 'rose');
+        AudioEngine.sfxMiss();
+      }
+
+      state.history.push({ q, grade, correct: isCorrect, pickedLane: hitLaneIdx });
+      updateHudNumbers();
+      showInlineAnswerOverlay(isCorrect, grade);
+
+      if (state.autoAdvance) {
+        state.autoNextTimer = setTimeout(() => {
+          if (state.screen === 'play' && !state.paused && state.resolved) nextQuestion();
+        }, 2100);
+      }
+    }
+
+    function flashLaneFeedback(laneIdx) {
+      const laser = document.getElementById(`lane-laser-${laneIdx}`);
+      const pad = document.getElementById(`pad-btn-${laneIdx}`);
+      const slot = document.getElementById(`receptor-slot-${laneIdx}`);
+      if (laser) { laser.classList.add('lit'); setTimeout(() => laser.classList.remove('lit'), 130); }
+      if (pad) { pad.classList.add('pressed'); setTimeout(() => pad.classList.remove('pressed'), 120); }
+      if (slot) { slot.classList.add('pressed'); setTimeout(() => slot.classList.remove('pressed'), 110); }
+    }
+
+    /* 정확히 리셉터 슬롯 테두리에서 퍼지는 히트 리플 & 스파크 */
+    function spawnSlotBurst(laneIdx, color) {
+      const fxLayer = document.getElementById('fx-layer');
+      const track = document.getElementById('highway-track');
+      if (!fxLayer || !track) return;
+
+      const barH = getBarHeight();
+      const slotBottom = getSlotBottom();
+      const centerY = track.clientHeight - slotBottom - barH / 2;
+
+      const ripple = document.createElement('div');
+      ripple.className = 'slot-ripple';
+      ripple.style.left = `calc(${laneIdx * 25}% + 1.5%)`;
+      ripple.style.width = '22%';
+      ripple.style.height = `${barH}px`;
+      ripple.style.bottom = `${slotBottom}px`;
+      ripple.style.borderColor = color;
+      fxLayer.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 460);
+
+      const cx = (laneIdx * 25) + 12.5;
+      for (let i = 0; i < 8; i++) {
+        const ang = (i / 8) * Math.PI * 2;
+        const dist = 42 + Math.random() * 28;
+        const dot = document.createElement('div');
+        dot.className = 'spark-dot';
+        dot.style.left = `${cx}%`;
+        dot.style.top = `${centerY}px`;
+        dot.style.backgroundColor = color;
+        dot.style.setProperty('--dx', `${Math.cos(ang) * dist}px`);
+        dot.style.setProperty('--dy', `${Math.sin(ang) * dist}px`);
+        fxLayer.appendChild(dot);
+        setTimeout(() => dot.remove(), 540);
+      }
+    }
+
+    function spawnFloatJudge(laneIdx, text, tone) {
+      const fxLayer = document.getElementById('fx-layer');
+      if (!fxLayer) return;
+      const cx = (laneIdx * 25) + 12.5;
+      const colors = {
+        amber: 'bg-amber-400 text-slate-900 border-white',
+        emerald: 'bg-emerald-500 text-white border-white',
+        sky: 'bg-sky-500 text-white border-white',
+        rose: 'bg-rose-500 text-white border-white'
+      };
+      const el = document.createElement('div');
+      el.className = `judge-float absolute z-30 px-4 py-1.5 rounded-full border-2 shadow-xl font-display text-lg sm:text-2xl whitespace-nowrap ${colors[tone] || colors.emerald}`;
+      el.style.left = `${cx}%`;
+      el.style.bottom = `calc(var(--slot-bottom) + var(--bar-h) + 18px)`;
+      el.textContent = text;
+      fxLayer.appendChild(el);
+      setTimeout(() => el.remove(), 950);
+    }
+
+    function showInlineAnswerOverlay(isCorrect, grade) {
+      const box = document.getElementById('bar-result-banner');
+      const q = state.currentQ;
+      if (!box || !q) return;
+
+      const ansPad = document.getElementById(`pad-btn-${q.answerIdx}`);
+      if (ansPad) ansPad.style.boxShadow = '0 0 0 5px #10B981, 0 0 28px rgba(16,185,129,0.7)';
+
+      box.classList.remove('hidden');
+      box.className = `animate-pop mt-1.5 rounded-2xl px-4 py-2 border-2 flex flex-wrap items-center justify-between gap-2 ${
+        isCorrect ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'
+      }`;
+      box.innerHTML = `
+        <div class="flex items-center gap-2 flex-wrap min-w-0">
+          <span class="px-2.5 py-0.5 rounded-full font-display text-xs text-white ${isCorrect ? 'bg-emerald-500' : 'bg-rose-500'}">
+            ${isCorrect ? `✅ ${grade}!` : '❌ 아쉽지만 다음엔 성공!'}
+          </span>
+          <span class="font-display text-sm sm:text-base text-slate-800">정답: ${esc(q.options[q.answerIdx])}</span>
+          <span class="text-xs sm:text-sm font-bold text-slate-600">· ${esc(q.ruleExplain)}</span>
+        </div>
+        <button type="button" onclick="nextQuestion()"
+          class="btn-clay px-4 py-1.5 rounded-xl bg-slate-800 text-amber-300 font-display text-xs sm:text-sm shrink-0">
+          다음 문제 ▶
+        </button>
+      `;
+
+      const qCard = document.getElementById('seq-blank-card');
+      if (qCard) {
+        qCard.textContent = q.options[q.answerIdx];
+        qCard.className = 'seq-card px-4 py-1.5 rounded-2xl border-3 border-emerald-400 bg-emerald-100 text-emerald-900 font-display text-xl sm:text-3xl shadow-md';
+      }
+    }
+
+    function updateHudNumbers() {
+      const s = document.getElementById('hud-score');
+      if (s) s.textContent = state.score;
+      const c = document.getElementById('hud-combo');
+      if (c) {
+        c.textContent = state.combo >= 2 ? `🔥 ${state.combo} COMBO` : '';
+        c.classList.toggle('hidden', state.combo < 2);
+      }
+      const hw = document.getElementById('highway-track');
+      if (hw) hw.classList.toggle('fever-glow', state.combo >= 5);
+      if (state.teamCount > 0) {
+        const ts = document.getElementById(`team-score-${state.activeTeamIdx}`);
+        if (ts) ts.textContent = state.teamScores[state.activeTeamIdx];
+      }
+    }
+
+    /* =========================================================================
+       8. 🎤 다 함께 외쳐라! (콜앤리스폰스 교실 모드)
+       ========================================================================= */
+    function startCallBeatLoop() {
+      let beat = 0;
+      AudioEngine.start((qBeat) => {
+        if (state.paused || state.screen !== 'play' || state.mode !== 'call') return;
+        const seqLen = state.currentQ.seq.length;
+        if (beat < 4) {
+          state.cueBanner = `준비~ ${['하나!','둘!','셋!','넷!'][beat]}`;
+        } else if (beat < 8) {
+          state.cueBanner = '👀 박자에 맞춰 규칙을 잘 봐요!';
+          state.highlightedSeqIdx = (beat - 4) % seqLen;
+        } else if (beat < 12) {
+          state.cueBanner = beat === 11 ? '🗣️ 다 함께 정답 외쳐요!' : '🤔 ? 자리에 들어갈 것은?';
+          if (beat === 11 && !state.revealed) revealCallAnswer();
+        } else if (beat >= 15 && state.autoAdvance && state.revealed) {
+          nextQuestion();
+          return;
+        }
+        beat++;
+        document.querySelectorAll('[data-seq-idx]').forEach(el => {
+          el.classList.toggle('beat-pop', Number(el.dataset.seqIdx) === state.highlightedSeqIdx);
+        });
+        document.querySelectorAll('[data-beat-dot]').forEach(el => {
+          const on = Number(el.dataset.beatDot) === (qBeat % 4);
+          el.classList.toggle('bg-amber-400', on);
+          el.classList.toggle('scale-125', on);
+          el.classList.toggle('bg-slate-200', !on);
+        });
+        const cue = document.getElementById('call-cue-text');
+        if (cue) cue.textContent = state.cueBanner;
+      });
+    }
+
+    function revealCallAnswer() {
+      if (!state.currentQ || state.revealed) return;
+      state.revealed = true;
+      state.resolved = true;
+      AudioEngine.sfxPerfect();
+      state.history.push({ q: state.currentQ, grade: 'PERFECT', correct: true, pickedLane: state.currentQ.answerIdx });
+      state.correctCount++;
+      state.judgments.PERFECT++;
+      render();
+    }
+
+    /* =========================================================================
+       9. 공통 플레이 액션
+       ========================================================================= */
+    function nextQuestion() {
+      if (state.autoNextTimer) { clearTimeout(state.autoNextTimer); state.autoNextTimer = null; }
+      if (state.teamCount > 0) state.activeTeamIdx = (state.activeTeamIdx + 1) % state.teamCount;
+      state.qIndex++;
+      loadQuestion();
+    }
+
+    function togglePause() {
+      if (state.screen !== 'play') return;
+      state.paused = !state.paused;
+      if (state.paused) {
+        AudioEngine.stop();
+        if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+      } else {
+        if (state.mode === 'bar' && !state.resolved) {
+          scheduleBarNotesForQuestion();
+          startBarBeatClock();
+          startHighwayRAF();
+        } else if (state.mode === 'call') {
+          startCallBeatLoop();
+        }
+      }
+      AudioEngine.sfxTap(1);
+      render();
+    }
+
+    function adjustLiveBpm(delta) {
+      state.bpm = Math.max(65, Math.min(165, state.bpm + delta));
+      const el = document.getElementById('live-bpm-val');
+      if (el) el.textContent = state.bpm;
+      AudioEngine.sfxTap(2);
+    }
+
+    function adjustTeamScore(idx, delta) {
+      state.teamScores[idx] = Math.max(0, state.teamScores[idx] + delta);
+      AudioEngine.sfxTap(delta > 0 ? 3 : 0);
+      render();
+    }
+
+    function finishGame() {
+      stopAllLoops();
+      state.screen = 'result';
+      AudioEngine.sfxFanfare();
+      launchConfetti();
+      render();
+    }
+
+    function backToLobby() {
+      stopAllLoops();
+      state.screen = 'lobby';
+      render();
+    }
+
+    function retryWrongOnly() {
+      const wrongQs = state.history.filter(h => !h.correct).map(h => h.q);
+      if (!wrongQs.length) {
+        showToast('🎉 틀린 문제가 없어요! 전체 재도전을 시작합니다.', 'emerald');
+        startGame();
+        return;
+      }
+      startGame(wrongQs);
+    }
+
+    function retryFaster() {
+      state.bpm = Math.min(160, state.bpm + 15);
+      startGame();
+    }
+
+    /* =========================================================================
+       10. 선생님 직접 출제 모달
+       ========================================================================= */
+    function openCustomModal() {
+      renderCustomList();
+      const m = document.getElementById('custom-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      AudioEngine.sfxTap(2);
+    }
+
+    function closeCustomModal() {
+      const m = document.getElementById('custom-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      render();
+    }
+
+    function fillCustomSample(idx) {
+      if (idx === 0) {
+        document.getElementById('cq-seq').value = '3, 6, 9, ?';
+        document.getElementById('cq-opt0').value = '10';
+        document.getElementById('cq-opt1').value = '12';
+        document.getElementById('cq-opt2').value = '14';
+        document.getElementById('cq-opt3').value = '15';
+        document.getElementById('cq-ans-idx').value = '1';
+        document.getElementById('cq-explain').value = '앞 숫자에 3씩 더하는 규칙이에요!';
+        document.getElementById('cq-diff').value = 'easy';
+      } else {
+        document.getElementById('cq-seq').value = '🐶, 🐱, 🐶, ?';
+        document.getElementById('cq-opt0').value = '🐱';
+        document.getElementById('cq-opt1').value = '🐶';
+        document.getElementById('cq-opt2').value = '🐰';
+        document.getElementById('cq-opt3').value = '🐻';
+        document.getElementById('cq-ans-idx').value = '0';
+        document.getElementById('cq-explain').value = '강아지와 고양이가 번갈아 나오는 규칙이에요!';
+        document.getElementById('cq-diff').value = 'easy';
+      }
+      AudioEngine.sfxTap(1);
+    }
+
+    function resetCustomForm() {
+      state.editingCustomId = null;
+      ['cq-seq','cq-opt0','cq-opt1','cq-opt2','cq-opt3','cq-explain'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('cq-ans-idx').value = '0';
+      document.getElementById('cq-submit-label').textContent = '➕ 문제 저장하기';
+      document.getElementById('cq-cancel-edit').classList.add('hidden');
+    }
+
+    function saveCustomQuestion() {
+      const seq = document.getElementById('cq-seq').value.trim().split(',').map(s => s.trim()).filter(Boolean);
+      const options = [0,1,2,3].map(i => document.getElementById(`cq-opt${i}`).value.trim());
+      const answerIdx = Number(document.getElementById('cq-ans-idx').value);
+      const ruleExplain = document.getElementById('cq-explain').value.trim() || '앞의 패턴을 보고 규칙을 찾아보아요!';
+      const difficulty = document.getElementById('cq-diff').value;
+
+      if (seq.length < 3 || seq.length > 8) { showToast('시퀀스는 쉼표로 구분해 3~8칸으로 입력해 주세요!', 'rose'); return; }
+      if (options.some(o => !o)) { showToast('보기 4칸을 모두 입력해 주세요!', 'amber'); return; }
+
+      const item = qItem(state.editingCustomId || ('cq_' + Date.now()), 'custom', difficulty, seq, options, answerIdx, ruleExplain, true);
+      if (state.editingCustomId) {
+        const idx = state.customQuestions.findIndex(x => x.id === state.editingCustomId);
+        if (idx >= 0) state.customQuestions[idx] = item;
+        showToast('✅ 문제가 수정되었습니다!', 'sky');
+      } else {
+        state.customQuestions.unshift(item);
+        if (!state.selectedCats.includes('custom')) state.selectedCats.push('custom');
+        showToast('🎉 새 문제가 추가되었습니다!', 'emerald');
+      }
+      persistCustom();
+      resetCustomForm();
+      renderCustomList();
+    }
+
+    function editCustomQuestion(id) {
+      const q = state.customQuestions.find(x => x.id === id);
+      if (!q) return;
+      state.editingCustomId = id;
+      document.getElementById('cq-seq').value = q.seq.join(', ');
+      q.options.forEach((o, i) => { document.getElementById(`cq-opt${i}`).value = o; });
+      document.getElementById('cq-ans-idx').value = String(q.answerIdx);
+      document.getElementById('cq-explain').value = q.ruleExplain;
+      document.getElementById('cq-diff').value = q.difficulty;
+      document.getElementById('cq-submit-label').textContent = '💾 수정 저장하기';
+      document.getElementById('cq-cancel-edit').classList.remove('hidden');
+    }
+
+    function deleteCustomQuestion(id) {
+      openConfirm('문제 삭제', '직접 만든 이 문제를 삭제할까요?', () => {
+        state.customQuestions = state.customQuestions.filter(x => x.id !== id);
+        if (!state.customQuestions.length) state.selectedCats = state.selectedCats.filter(c => c !== 'custom');
+        persistCustom();
+        renderCustomList();
+        showToast('문제를 삭제했습니다.', 'amber');
+      });
+    }
+
+    function renderCustomList() {
+      document.getElementById('cq-count').textContent = state.customQuestions.length;
+      const box = document.getElementById('cq-list-box');
+      if (!state.customQuestions.length) {
+        box.innerHTML = `<div class="text-center py-6 rounded-2xl border-2 border-dashed border-slate-200 text-xs sm:text-sm text-slate-400">저장된 문제가 없어요. 위 입력창에서 직접 출제해 보세요!</div>`;
+        return;
+      }
+      box.innerHTML = state.customQuestions.map(q => `
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+          <div class="min-w-0 space-y-0.5">
+            <div class="font-display text-sm sm:text-base text-slate-800 truncate">
+              ${esc(q.seq.join(' → '))}
+              <span class="ml-2 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs">정답: ${esc(q.options[q.answerIdx])}</span>
+            </div>
+            <div class="text-xs text-slate-500 truncate">${esc(q.ruleExplain)}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="editCustomQuestion('${q.id}')" class="px-3 py-1 rounded-xl bg-sky-100 text-sky-800 font-display text-xs">수정</button>
+            <button type="button" onclick="deleteCustomQuestion('${q.id}')" class="px-3 py-1 rounded-xl bg-rose-100 text-rose-700 font-display text-xs">삭제</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+       11. 메인 렌더러 (Lobby / Play / Result)
+       ========================================================================= */
+    function render() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+      if (state.screen === 'lobby') {
+        renderLobby(root);
+        startLobbyDemoRAF();
+      } else if (state.screen === 'play') {
+        if (state.demoRafId) { cancelAnimationFrame(state.demoRafId); state.demoRafId = null; }
+        renderPlay(root);
+      } else {
+        if (state.demoRafId) { cancelAnimationFrame(state.demoRafId); state.demoRafId = null; }
+        renderResult(root);
+      }
+    }
+
+    function renderLobby(root) {
+      const showBand = state.judgeStyle === 'both' || state.judgeStyle === 'band';
+      const showSlots = state.judgeStyle === 'both' || state.judgeStyle === 'slots';
+
+      root.innerHTML = `
+        <header class="sticky top-0 z-20 bg-[#FFFDF9]/90 backdrop-blur border-b-2 border-amber-100">
+          <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-gradient-to-r from-rose-400 to-amber-400 text-white font-display text-xs sm:text-sm shadow-sm">흥부쌤의 교육LAB</span>
+              <span class="hidden sm:inline text-xs font-bold text-slate-400">1:1 동높이 투명 판정 슬롯 리듬 게임</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openCustomModal()" class="btn-clay px-3.5 py-1.5 rounded-full bg-amber-100 border border-amber-300 font-display text-xs sm:text-sm text-amber-900">
+                ✏️ 직접 출제 (${state.customQuestions.length})
+              </button>
+              <button type="button" onclick="toggleMute()" class="btn-clay w-10 h-10 rounded-full bg-white border-2 border-slate-200 flex items-center justify-center text-lg">
+                ${AudioEngine.muted ? '🔇' : '🔊'}
+              </button>
+              <button type="button" onclick="toggleFullscreen()" title="전체화면" class="btn-clay w-10 h-10 rounded-full bg-white border-2 border-slate-200 flex items-center justify-center text-lg">
+                ⛶
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5 animate-pop">
+          <!-- 히어로 + 라이브 4레인 미니 프리뷰 (선택된 judgeStyle 즉시 반영) -->
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <div class="lg:col-span-7 bg-white/95 rounded-[2.4rem] p-6 sm:p-8 border-4 border-white shadow-xl flex flex-col justify-center gap-4">
+              <div class="inline-flex w-fit items-center gap-2 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 font-display text-xs sm:text-sm">
+                <span>✨ 1:1 동높이 컬러 투명 판정 슬롯 업그레이드!</span>
+              </div>
+              <h1 class="font-display font-bold text-3xl sm:text-5xl title-gradient leading-tight">
+                흥부쌤의<br class="sm:hidden" /> 리듬 규칙 찾기 퀴즈
+              </h1>
+              <p class="text-sm sm:text-base font-bold text-slate-500 break-keep">
+                내려오는 막대 바가 <strong class="text-slate-700">똑같은 높이·똑같은 색깔의 투명 슬롯</strong>에 쏙 들어올 때!<br class="hidden sm:inline" />
+                규칙을 찾아 정답 레인을 <strong class="text-slate-700">키보드(D·F·J·K / 1·2·3·4)</strong>나 <strong class="text-slate-700">터치</strong>로 딱! 눌러요!
+              </p>
+
+              <!-- 판정선 표시 스타일 빠른 토글 (로비 & 게임 중 실시간 전환) -->
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                <span class="font-display text-xs text-slate-500 mr-1">📏 판정 구역 스타일:</span>
+                ${JUDGE_STYLES.map(js => `
+                  <button type="button" onclick="setJudgeStyle('${js.id}')"
+                    class="btn-clay px-3 py-1.5 rounded-full font-display text-xs border transition ${
+                      state.judgeStyle === js.id
+                        ? 'bg-slate-800 text-amber-300 border-slate-800'
+                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                    }">
+                    ${js.label}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="button" onclick="startGame()"
+                  class="btn-clay w-full sm:w-auto px-9 py-4 rounded-full bg-gradient-to-r from-rose-400 via-amber-400 to-sky-400 text-white font-display font-bold text-xl sm:text-2xl border-4 border-white">
+                  🎮 막대 바 리듬 게임 시작!
+                </button>
+              </div>
+            </div>
+
+            <!-- 우측: 살아있는 4레인 LIVE PREVIEW (1:1 투명 슬롯 동기화) -->
+            <div class="lg:col-span-5 highway-panel rounded-[2.4rem] border-4 border-white p-4 flex flex-col justify-between relative overflow-hidden min-h-[280px]">
+              <div class="flex items-center justify-between text-[11px] font-display text-amber-300 z-10 px-1">
+                <span>● LIVE PREVIEW</span>
+                <span>2, 4, 6, 8, ?</span>
+              </div>
+
+              <div id="lobby-preview-track" class="relative flex-1 mt-2 overflow-hidden rounded-2xl bg-black/15">
+                <!-- 4개 레인 구분선 -->
+                <div class="absolute inset-0 grid grid-cols-4 pointer-events-none">
+                  ${LANES.map(() => `<div class="border-x border-white/10"></div>`).join('')}
+                </div>
+
+                <!-- 동높이 판정 구역 (bottom: 12px, height: 36px) -->
+                <div class="absolute left-0 right-0 pointer-events-none z-10" style="bottom: 12px; height: 36px;">
+                  ${showBand ? `
+                    <div class="judge-band-strip"></div>
+                    <div class="judge-center-hairline"></div>
+                  ` : ''}
+                  ${LANES.map(ln => `
+                    <div id="demo-slot-${ln.idx}"
+                      style="
+                        position:absolute; top:0; height:36px; border-radius:12px;
+                        left:calc(${ln.idx * 25}% + 1.5%); width:22%;
+                        display:flex; align-items:center; justify-content:center;
+                        background-color:rgba(${ln.rgb}, 0.20);
+                        border:2.5px dashed rgba(${ln.rgb}, 0.65);
+                        opacity:${showSlots ? '1' : '0'};
+                        transition: background-color 0.06s linear, box-shadow 0.06s linear;
+                      ">
+                      <span class="font-display text-[10px] text-white/60">${ln.badge}</span>
+                    </div>
+                  `).join('')}
+
+                  <div id="demo-lock-badge" class="lock-on-badge" style="left: 50%; top: -18px; transform: translateX(-50%);">딱! NOW!</div>
+                </div>
+
+                <!-- 낙하하는 데모 막대 바 -->
+                <div class="absolute inset-0 z-20 pointer-events-none">
+                  ${LANES.map((ln, idx) => `
+                    <div id="demo-bar-${idx}" class="demo-bar"
+                      style="left:calc(${idx * 25}% + 1.5%); width:22%; background:${ln.bgGrad}; box-shadow:0 0 12px ${ln.glow};">
+                      ${['8','10','12','14'][idx]}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 게임 모드 선택 -->
+          <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <button type="button" onclick="state.mode='bar'; AudioEngine.sfxTap(0); render();"
+              class="btn-clay text-left p-5 rounded-[2rem] border-4 transition flex flex-col gap-2 ${
+                state.mode === 'bar'
+                  ? 'bg-gradient-to-br from-[#FFF2EC] via-white to-[#EEF6FF] border-rose-400 ring-4 ring-rose-100'
+                  : 'bg-white border-white opacity-85'
+              }">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-xl sm:text-2xl text-slate-800">⚡ 막대 바 리듬 대결</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white font-display text-xs">대표 모드</span>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-slate-500">동높이 반투명 슬롯에 막대 바가 쏙 겹쳐지는 순간 눌러 규칙을 맞히는 아케이드 리듬 퀴즈!</p>
+              ${state.mode === 'bar' ? `
+                <div class="flex flex-wrap gap-1.5 pt-1" onclick="event.stopPropagation()">
+                  <button type="button" onclick="state.barSubMode='answer'; render();"
+                    class="px-3 py-1 rounded-full font-display text-xs border ${state.barSubMode==='answer' ? 'bg-slate-800 text-amber-300 border-slate-800' : 'bg-white text-slate-600 border-slate-200'}">
+                    🎯 정답 막대 맞추기
+                  </button>
+                  <button type="button" onclick="state.barSubMode='full'; render();"
+                    class="px-3 py-1 rounded-full font-display text-xs border ${state.barSubMode==='full' ? 'bg-slate-800 text-amber-300 border-slate-800' : 'bg-white text-slate-600 border-slate-200'}">
+                    🔥 풀 리듬 콤보 (앞 박자도 타건!)
+                  </button>
+                </div>
+              ` : ''}
+            </button>
+
+            <button type="button" onclick="state.mode='call'; AudioEngine.sfxTap(3); render();"
+              class="btn-clay text-left p-5 rounded-[2rem] border-4 transition flex flex-col gap-2 ${
+                state.mode === 'call'
+                  ? 'bg-gradient-to-br from-[#ECFDF5] via-white to-[#EEF6FF] border-emerald-400 ring-4 ring-emerald-100'
+                  : 'bg-white border-white opacity-85'
+              }">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-xl sm:text-2xl text-slate-800">🎤 다 함께 외쳐라!</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500 text-white font-display text-xs">교실 모드</span>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-slate-500">1마디 패턴 제시 → 2마디 다 함께 정답 외치기 → 3D 카드 플립 정답 공개!</p>
+            </button>
+          </section>
+
+          <!-- 세부 설정 3단 카드 -->
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="bg-[#EEF6FF]/95 rounded-[2rem] p-4 sm:p-5 border-4 border-white shadow-lg space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-lg text-sky-900">① 규칙 카테고리</h3>
+                <button type="button" onclick="state.selectedCats=['emoji','number','body','dir','korean',...(state.customQuestions.length?['custom']:[])]; render();"
+                  class="px-2.5 py-0.5 rounded-full bg-sky-500 text-white font-display text-[11px]">전체 선택</button>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                ${CATEGORIES.map(c => {
+                  const on = state.selectedCats.includes(c.id);
+                  return `
+                    <button type="button" onclick="toggleCat('${c.id}')"
+                      class="btn-clay py-2 px-2 rounded-2xl border-2 font-display text-xs ${on ? 'bg-slate-800 text-amber-300 border-slate-800' : 'bg-white text-slate-600 border-sky-100'}">
+                      ${c.label}${c.id==='custom' ? ` (${state.customQuestions.length})` : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="bg-[#ECFDF5]/95 rounded-[2rem] p-4 sm:p-5 border-4 border-white shadow-lg space-y-2.5">
+              <h3 class="font-display text-lg text-emerald-900">② 난이도 · 문항 · 모둠</h3>
+              <div class="grid grid-cols-3 gap-1.5">
+                ${['easy','medium','hard'].map(d => `
+                  <button type="button" onclick="state.difficulty='${d}'; AudioEngine.sfxTap(1); render();"
+                    class="btn-clay py-1.5 rounded-2xl border-2 font-display text-xs ${state.difficulty===d ? 'bg-emerald-500 text-white border-white' : 'bg-white text-slate-600 border-emerald-100'}">
+                    ${DIFF_INFO[d].label}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="text-[11px] font-bold text-emerald-900 mr-1">문항:</span>
+                ${[5,8,10,15,0].map(cnt => `
+                  <button type="button" onclick="state.totalQuestions=${cnt}; render();"
+                    class="px-2.5 py-1 rounded-full font-display text-xs border ${state.totalQuestions===cnt ? 'bg-slate-800 text-amber-300 border-slate-800' : 'bg-white text-slate-600 border-emerald-100'}">
+                    ${cnt===0 ? '전체' : cnt}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="text-[11px] font-bold text-emerald-900 mr-1">모둠:</span>
+                ${[0,2,3,4,5,6].map(tc => `
+                  <button type="button" onclick="state.teamCount=${tc}; render();"
+                    class="px-2.5 py-1 rounded-full font-display text-xs border ${state.teamCount===tc ? 'bg-emerald-600 text-white border-white' : 'bg-white text-slate-600 border-emerald-100'}">
+                    ${tc===0 ? '끔' : tc}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="bg-[#F5F3FF]/95 rounded-[2rem] p-4 sm:p-5 border-4 border-white shadow-lg space-y-2.5">
+              <h3 class="font-display text-lg text-purple-900">③ BPM · 속도 · 비트</h3>
+              <div class="flex flex-wrap gap-1.5">
+                ${BPM_PRESETS.map(p => `
+                  <button type="button" onclick="state.bpm=${p.bpm}; AudioEngine.sfxTap(2); render();"
+                    class="btn-clay px-2.5 py-1.5 rounded-2xl border font-display text-[11px] ${state.bpm===p.bpm ? 'bg-purple-600 text-white border-white' : 'bg-white text-slate-600 border-purple-100'}">
+                    ${p.label}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="grid grid-cols-3 gap-1.5">
+                ${SPEED_OPTIONS.map(sp => `
+                  <button type="button" onclick="state.speedMult=${sp.val}; render();"
+                    class="py-1.5 rounded-xl border font-display text-[11px] ${state.speedMult===sp.val ? 'bg-slate-800 text-amber-300 border-slate-800' : 'bg-white text-slate-600 border-purple-100'}">
+                    ${sp.label}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="grid grid-cols-3 gap-1.5">
+                ${BEAT_THEMES.map(th => `
+                  <button type="button" onclick="state.beatTheme='${th.id}'; render();"
+                    class="py-1.5 rounded-xl border font-display text-[11px] ${state.beatTheme===th.id ? 'bg-amber-400 text-slate-900 border-amber-400' : 'bg-white text-slate-600 border-purple-100'}">
+                    ${th.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    function toggleCat(id) {
+      if (id === 'custom' && !state.customQuestions.length) {
+        showToast('먼저 [✏️ 직접 출제]에서 문제를 추가해 주세요!', 'amber');
+        return;
+      }
+      const idx = state.selectedCats.indexOf(id);
+      if (idx >= 0) {
+        if (state.selectedCats.length === 1) { showToast('최소 1개 카테고리는 선택해야 해요!', 'amber'); return; }
+        state.selectedCats.splice(idx, 1);
+      } else {
+        state.selectedCats.push(id);
+      }
+      AudioEngine.sfxTap(1);
+      render();
+    }
+
+    function renderPlay(root) {
+      const q = state.currentQ;
+      if (!q) return;
+      const isBar = state.mode === 'bar';
+
+      root.innerHTML = `
+        <div class="flex flex-col h-screen max-h-screen overflow-hidden">
+          <!-- 상단 HUD 바 -->
+          <header class="bg-[#FFFDF9]/95 backdrop-blur border-b-2 border-amber-100 px-3 py-1.5 shrink-0">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" onclick="backToLobby()" class="btn-clay px-3 py-1 rounded-full bg-white border border-slate-200 font-display text-xs text-slate-700">🏠 홈</button>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 text-amber-300 font-display text-xs">${state.qIndex + 1} / ${state.deck.length}</span>
+                <span class="px-2.5 py-1 rounded-full border font-display text-xs ${catInfo(q.category).badge}">${catInfo(q.category).label}</span>
+                <button type="button" onclick="state.showHint=!state.showHint; render();"
+                  class="btn-clay px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 font-display text-xs text-amber-900">
+                  💡 ${state.showHint ? '힌트 숨기기' : '힌트'}
+                </button>
+                ${isBar ? `
+                  <div class="hidden lg:flex items-center gap-1 ml-1">
+                    ${JUDGE_STYLES.map(js => `
+                      <button type="button" data-jstyle-btn="${js.id}" onclick="setJudgeStyle('${js.id}')"
+                        class="px-2.5 py-1 rounded-full font-display text-[11px] border transition ${
+                          state.judgeStyle === js.id
+                            ? 'bg-slate-800 text-amber-300 border-slate-800'
+                            : 'bg-white text-slate-600 border-slate-200'
+                        }">
+                        ${js.short}
+                      </button>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-900 font-display text-xs sm:text-sm">점수 <span id="hud-score">${state.score}</span></span>
+                <span id="hud-combo" class="px-2.5 py-1 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white font-display text-xs ${state.combo >= 2 ? '' : 'hidden'}">
+                  🔥 ${state.combo} COMBO
+                </span>
+
+                <div class="hidden sm:flex items-center bg-white border border-purple-200 rounded-full px-1">
+                  <button type="button" onclick="adjustLiveBpm(-5)" class="w-6 h-6 font-black text-purple-700">-</button>
+                  <span class="px-1.5 font-display text-xs text-purple-900"><span id="live-bpm-val">${state.bpm}</span> BPM</span>
+                  <button type="button" onclick="adjustLiveBpm(5)" class="w-6 h-6 font-black text-purple-700">+</button>
+                </div>
+
+                <button type="button" onclick="togglePause()" class="btn-clay px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 font-display text-xs text-amber-900">
+                  ${state.paused ? '▶️ 계속' : '⏸️ 정지'}
+                </button>
+                <button type="button" onclick="toggleMute()" class="btn-clay w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-sm">
+                  ${AudioEngine.muted ? '🔇' : '🔊'}
+                </button>
+              </div>
+            </div>
+
+            ${state.teamCount > 0 ? `
+              <div class="max-w-7xl mx-auto mt-1 grid grid-cols-3 sm:grid-cols-${state.teamCount} gap-1.5">
+                ${Array.from({ length: state.teamCount }, (_, i) => {
+                  const ts = TEAM_STYLES[i];
+                  const active = i === state.activeTeamIdx;
+                  return `
+                    <div onclick="state.activeTeamIdx=${i}; render();"
+                      class="cursor-pointer rounded-xl px-2 py-1 border-2 flex items-center justify-between text-xs ${ts.bg} ${active ? 'border-slate-800 ring-2 ring-amber-300' : ts.border}">
+                      <span class="font-display ${ts.text} truncate">${active ? '🎯 ' : ''}${esc(state.teamNames[i])}</span>
+                      <div class="flex items-center gap-0.5">
+                        <button type="button" onclick="event.stopPropagation(); adjustTeamScore(${i}, -5)" class="px-1.5 h-5 rounded-full bg-white font-black text-slate-600 leading-none">-5</button>
+                        <span id="team-score-${i}" class="font-display text-slate-900 min-w-[24px] text-center">${state.teamScores[i]}</span>
+                        <button type="button" onclick="event.stopPropagation(); adjustTeamScore(${i}, 1)" class="px-1 h-5 rounded-full bg-white font-black text-sky-600 leading-none">+1</button>
+                        <button type="button" onclick="event.stopPropagation(); adjustTeamScore(${i}, 10)" class="px-1.5 h-5 rounded-full bg-white font-black text-emerald-600 leading-none">+10</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+          </header>
+
+          <main class="flex-1 min-h-0 max-w-6xl w-full mx-auto px-3 sm:px-5 py-2 flex flex-col gap-2">
+            <!-- 상단 문제 시퀀스 -->
+            <section class="bg-white/95 rounded-3xl px-4 py-2 border-4 border-white shadow-md shrink-0">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="flex items-center gap-1.5">
+                  ${[0,1,2,3].map(i => `<span data-beat-dot="${i}" class="w-3 h-3 rounded-full bg-slate-200 transition-transform"></span>`).join('')}
+                  <span id="call-cue-text" class="ml-2 font-display text-xs sm:text-sm text-slate-600">${esc(state.cueBanner)}</span>
+                </div>
+                ${state.showHint ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-xs">💡 ${esc(q.ruleExplain.slice(0, 14))}...</span>` : ''}
+              </div>
+
+              <div class="flex items-center justify-center flex-wrap gap-2 sm:gap-3">
+                ${q.seq.map((item, idx) => {
+                  if (item === '?') {
+                    return `<div id="seq-blank-card" data-seq-idx="${idx}" class="seq-card px-4 py-1 sm:py-1.5 rounded-2xl border-3 border-dashed border-amber-400 bg-amber-50 text-amber-500 font-display text-2xl sm:text-3xl shadow-inner">
+                      ${!isBar && state.revealed ? esc(q.options[q.answerIdx]) : '?'}
+                    </div>`;
+                  }
+                  return `<div data-seq-idx="${idx}" class="seq-card px-3.5 py-1 sm:py-1.5 rounded-2xl border-2 border-slate-200 bg-[#FFFDF9] text-slate-800 font-display text-xl sm:text-3xl shadow-sm">
+                    ${esc(item)}
+                  </div>`;
+                }).join('')}
+              </div>
+            </section>
+
+            ${isBar ? renderHighwaySection(q) : renderCallSection(q)}
+          </main>
+        </div>
+      `;
+    }
+
+    function renderHighwaySection(q) {
+      const showBand = state.judgeStyle === 'both' || state.judgeStyle === 'band';
+      const showSlots = state.judgeStyle === 'both' || state.judgeStyle === 'slots';
+
+      return `
+        <section class="flex-1 min-h-0 flex flex-col">
+          <div id="highway-track" class="highway-panel relative flex-1 min-h-[260px] rounded-[2rem] border-4 border-white overflow-hidden select-none ${state.combo >= 5 ? 'fever-glow' : ''}">
+            <!-- 배경 수평 박자 그리드선 -->
+            <div class="absolute inset-0 pointer-events-none opacity-10" style="background-image:linear-gradient(to bottom, #FFFFFF 1px, transparent 1px); background-size:100% 25%;"></div>
+
+            <!-- 4개 레인 터치 영역 & 수직 레이저 -->
+            <div class="absolute inset-0 grid grid-cols-4 z-0">
+              ${LANES.map(ln => `
+                <div onclick="hitLane(${ln.idx})" class="relative border-x border-white/10 cursor-pointer">
+                  <div id="lane-laser-${ln.idx}" class="lane-laser" style="background:linear-gradient(180deg, transparent 0%, ${ln.glow} 75%, rgba(255,255,255,0.45) 100%);"></div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- ★ 1:1 동높이 · 동컬러 반투명 판정 구역 (Corridor + Receptor Slots) ★ -->
+            <div id="judge-zone-layer" class="judge-corridor">
+              <!-- 가로 띠 (both / band 모드) -->
+              <div id="judge-band-strip" class="judge-band-strip" style="display:${showBand ? 'block' : 'none'};">
+                <!-- 수직 중앙 미세 점선 가이드라인 -->
+                <div class="judge-center-hairline"></div>
+                <!-- 좌우 레인 색상 눈금 틱 -->
+                <div class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#FF6B8B]/70 rounded-r"></div>
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-[#38BDF8]/70 rounded-l"></div>
+              </div>
+
+              <!-- 4개 개별 컬러 매칭 반투명 리셉터 슬롯 (막대 바와 100% 동일 height & border-radius) -->
+              ${LANES.map(ln => `
+                <div id="receptor-slot-${ln.idx}" onclick="hitLane(${ln.idx})"
+                  class="receptor-slot"
+                  style="
+                    left: calc(${ln.idx * 25}% + 1.5%);
+                    width: 22%;
+                    background-color: rgba(${ln.rgb}, 0.20);
+                    border: 2.5px dashed rgba(${ln.rgb}, 0.65);
+                    opacity: ${showSlots ? '1' : '0'};
+                  ">
+                  <span class="slot-key-badge">${ln.badge}</span>
+                </div>
+              `).join('')}
+
+              <!-- 좌우 레일 마진 "딱! / NOW!" 배지 -->
+              <div id="lock-badge-left" class="lock-on-badge" style="left: 8px;">딱! NOW!</div>
+              <div id="lock-badge-right" class="lock-on-badge" style="right: 8px;">딱! NOW!</div>
+            </div>
+
+            <!-- 전경 낙하 막대 바 레이어 -->
+            <div id="note-layer" class="absolute inset-0 pointer-events-none z-10"></div>
+
+            <!-- 리플 버스트 / 스파크 / 플로팅 판정 레이어 -->
+            <div id="fx-layer" class="absolute inset-0 pointer-events-none z-30"></div>
+
+            <!-- 3·2·1·START! 카운트다운 오버레이 -->
+            ${state.countdownText ? `
+              <div class="absolute inset-0 z-40 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center">
+                <div id="countdown-overlay-text" class="font-display font-bold text-6xl sm:text-8xl text-amber-300 drop-shadow-[0_6px_0_rgba(15,23,42,0.5)] animate-pop">
+                  ${state.countdownText}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- 일시정지 오버레이 -->
+            ${state.paused ? `
+              <div class="absolute inset-0 z-40 bg-slate-950/65 backdrop-blur-sm flex flex-col items-center justify-center gap-3 text-white">
+                <div class="font-display text-4xl">⏸️ 일시정지</div>
+                <button type="button" onclick="togglePause()" class="btn-clay px-7 py-3 rounded-full bg-amber-400 text-slate-900 font-display text-lg">▶️ 계속하기 (Space)</button>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- 하단 4레인 판정 패드 -->
+          <div class="grid grid-cols-4 gap-2 sm:gap-3 mt-2 shrink-0">
+            ${LANES.map(ln => `
+              <button id="pad-btn-${ln.idx}" type="button" onclick="hitLane(${ln.idx})"
+                class="pad-btn rounded-2xl py-2 sm:py-3 px-1.5 border-3 border-white shadow-lg flex flex-col items-center justify-center text-white"
+                style="background:${ln.bgGrad}; box-shadow:0 5px 0 ${ln.dark}, 0 8px 16px rgba(15,23,42,0.16);">
+                <span class="text-[11px] font-display opacity-90">[${ln.keyLabel} / ${ln.numLabel}]</span>
+                <span class="font-display font-bold text-xl sm:text-3xl leading-tight truncate max-w-full">${esc(q.options[ln.idx])}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div id="bar-result-banner" class="hidden"></div>
+        </section>
+      `;
+    }
+
+    function renderCallSection(q) {
+      return `
+        <section class="flex-1 flex flex-col justify-center gap-4">
+          ${state.showChoicesInCall ? `
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${q.options.map((opt, idx) => `
+                <div class="rounded-3xl p-4 sm:p-6 border-4 text-center shadow-md font-display text-2xl sm:text-4xl ${
+                  state.revealed && idx === q.answerIdx
+                    ? 'bg-emerald-500 text-white border-white ring-4 ring-emerald-200 scale-[1.03]'
+                    : 'bg-white border-amber-100 text-slate-800'
+                }">
+                  ${esc(opt)}
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${state.revealed ? `
+            <div class="animate-pop bg-emerald-50 border-2 border-emerald-300 rounded-3xl p-4 text-center">
+              <div class="font-display text-xl sm:text-2xl text-emerald-800">✅ 정답: ${esc(q.options[q.answerIdx])}</div>
+              <div class="text-sm sm:text-base font-bold text-slate-600 mt-1">${esc(q.ruleExplain)}</div>
+            </div>
+          ` : ''}
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button type="button" onclick="revealCallAnswer()" class="btn-clay px-6 py-3 rounded-full bg-emerald-500 text-white font-display text-base">👁️ 정답 공개 (Space)</button>
+            <button type="button" onclick="state.showChoicesInCall=!state.showChoicesInCall; render();" class="btn-clay px-5 py-3 rounded-full bg-white border-2 border-slate-200 font-display text-base text-slate-700">
+              ${state.showChoicesInCall ? '🙈 보기 숨기기' : '👀 보기 보이기'}
+            </button>
+            <button type="button" onclick="nextQuestion()" class="btn-clay px-6 py-3 rounded-full bg-gradient-to-r from-rose-400 to-amber-400 text-white font-display text-base">⏭️ 다음 문제 (→)</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderResult(root) {
+      const total = state.history.length || 1;
+      const acc = Math.round((state.correctCount / total) * 100);
+      const filtered = state.resultFilter === 'WRONG' ? state.history.filter(h => !h.correct) : state.history;
+      const ranked = Array.from({ length: state.teamCount }, (_, i) => ({
+        idx: i, name: state.teamNames[i], score: state.teamScores[i]
+      })).sort((a, b) => b.score - a.score);
+
+      root.innerHTML = `
+        <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-7 space-y-5 animate-pop">
+          <section class="text-center space-y-1">
+            <div class="text-5xl">🎉</div>
+            <h1 class="font-display font-bold text-3xl sm:text-5xl title-gradient">리듬 대결 완주!</h1>
+            <p class="text-sm sm:text-base font-bold text-slate-500">우리 반 친구들 모두 박자 감각과 규칙 추리력이 최고예요!</p>
+          </section>
+
+          <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-white rounded-3xl p-4 border-4 border-sky-100 shadow text-center">
+              <div class="text-xs font-bold text-slate-400">최종 점수</div>
+              <div class="font-display text-3xl text-sky-600 mt-1">${state.score}</div>
+            </div>
+            <div class="bg-white rounded-3xl p-4 border-4 border-emerald-100 shadow text-center">
+              <div class="text-xs font-bold text-slate-400">정답 수 / 정답률</div>
+              <div class="font-display text-2xl sm:text-3xl text-emerald-600 mt-1">${state.correctCount}/${state.history.length} (${acc}%)</div>
+            </div>
+            <div class="bg-white rounded-3xl p-4 border-4 border-rose-100 shadow text-center">
+              <div class="text-xs font-bold text-slate-400">최대 콤보</div>
+              <div class="font-display text-3xl text-rose-500 mt-1">🔥 ${state.maxCombo}</div>
+            </div>
+            <div class="bg-white rounded-3xl p-4 border-4 border-purple-100 shadow text-center">
+              <div class="text-xs font-bold text-slate-400">도전 BPM</div>
+              <div class="font-display text-3xl text-purple-600 mt-1">${state.bpm}</div>
+            </div>
+          </section>
+
+          <section class="grid grid-cols-4 gap-2.5">
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 text-center">
+              <div class="font-display text-xs sm:text-sm text-amber-800">PERFECT</div>
+              <div class="font-display text-2xl sm:text-3xl text-amber-600">${state.judgments.PERFECT}</div>
+            </div>
+            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3 text-center">
+              <div class="font-display text-xs sm:text-sm text-emerald-800">GREAT</div>
+              <div class="font-display text-2xl sm:text-3xl text-emerald-600">${state.judgments.GREAT}</div>
+            </div>
+            <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3 text-center">
+              <div class="font-display text-xs sm:text-sm text-sky-800">GOOD</div>
+              <div class="font-display text-2xl sm:text-3xl text-sky-600">${state.judgments.GOOD}</div>
+            </div>
+            <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3 text-center">
+              <div class="font-display text-xs sm:text-sm text-rose-800">MISS</div>
+              <div class="font-display text-2xl sm:text-3xl text-rose-600">${state.judgments.MISS}</div>
+            </div>
+          </section>
+
+          ${state.teamCount > 0 ? `
+            <section class="bg-white/95 rounded-[2rem] p-5 border-4 border-amber-200 shadow-lg space-y-3">
+              <h2 class="font-display text-xl text-center text-slate-800">👑 모둠 순위 포디움</h2>
+              <div class="grid grid-cols-2 sm:grid-cols-${ranked.length} gap-2.5">
+                ${ranked.map((t, r) => `
+                  <div class="rounded-2xl p-3 border-2 text-center ${TEAM_STYLES[t.idx].bg} ${TEAM_STYLES[t.idx].border}">
+                    <div class="text-2xl">${r===0?'👑':r===1?'🥈':r===2?'🥉':'🏅'}</div>
+                    <div class="font-display text-base text-slate-800">${r+1}위 · ${esc(t.name)}</div>
+                    <div class="font-display text-xl text-slate-900">${t.score}점</div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <section class="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onclick="retryFaster()" class="btn-clay px-7 py-3.5 rounded-full bg-gradient-to-r from-rose-400 to-amber-400 text-white font-display text-lg">
+              ⚡ BPM +15 올려서 재도전!
+            </button>
+            <button type="button" onclick="retryWrongOnly()" class="btn-clay px-7 py-3.5 rounded-full bg-sky-500 text-white font-display text-lg">
+              🔁 틀린 문제만 다시하기
+            </button>
+            <button type="button" onclick="backToLobby()" class="btn-clay px-7 py-3.5 rounded-full bg-white border-2 border-slate-200 text-slate-700 font-display text-lg">
+              🏠 설정 화면으로
+            </button>
+          </section>
+
+          <section class="bg-white/95 rounded-[2rem] p-5 border-4 border-white shadow-lg space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-display text-xl text-slate-800">📝 문제 복습 리포트</h2>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="state.resultFilter='ALL'; render();" class="px-3 py-1 rounded-full font-display text-xs border ${state.resultFilter==='ALL' ? 'bg-slate-800 text-amber-300' : 'bg-white text-slate-600'}">전체 (${state.history.length})</button>
+                <button type="button" onclick="state.resultFilter='WRONG'; render();" class="px-3 py-1 rounded-full font-display text-xs border ${state.resultFilter==='WRONG' ? 'bg-rose-500 text-white' : 'bg-white text-slate-600'}">틀린 문제 (${state.history.filter(h=>!h.correct).length})</button>
+              </div>
+            </div>
+
+            <div class="space-y-2 max-h-80 overflow-y-auto">
+              ${filtered.length ? filtered.map(h => `
+                <div class="p-3 rounded-2xl border-2 flex flex-wrap items-center justify-between gap-2 ${h.correct ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/80 border-rose-200'}">
+                  <div class="space-y-0.5">
+                    <div class="font-display text-sm sm:text-base text-slate-800">
+                      ${h.correct ? '✅' : '❌'} ${esc(h.q.seq.join(' → '))}
+                    </div>
+                    <div class="text-xs font-bold text-slate-600">${esc(h.q.ruleExplain)}</div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="px-2.5 py-0.5 rounded-full bg-white border text-xs font-display">${h.grade}</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-display">정답: ${esc(h.q.options[h.q.answerIdx])}</span>
+                  </div>
+                </div>
+              `).join('') : `<div class="text-center py-6 text-sm font-bold text-emerald-600">🎉 틀린 문제가 하나도 없어요! 완벽해요!</div>`}
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    /* =========================================================================
+       12. 키보드 단축키
+       ========================================================================= */
+    window.addEventListener('keydown', (e) => {
+      if (state.screen !== 'play') return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
+
+      const k = e.key.toLowerCase();
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (state.mode === 'bar') togglePause();
+        else revealCallAnswer();
+        return;
+      }
+      if (state.mode === 'bar') {
+        if (k === 'd' || k === '1' || e.key === 'ArrowLeft')  { e.preventDefault(); hitLane(0); }
+        else if (k === 'f' || k === '2' || e.key === 'ArrowDown') { e.preventDefault(); hitLane(1); }
+        else if (k === 'j' || k === '3' || e.key === 'ArrowUp')   { e.preventDefault(); hitLane(2); }
+        else if (k === 'k' || k === '4' || e.key === 'ArrowRight'){ e.preventDefault(); hitLane(3); }
+      } else {
+        if (e.key === 'ArrowRight' || e.key === 'Enter') nextQuestion();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCustom();
+      render();
+    });
+  </script>
+</body>
+</html>
